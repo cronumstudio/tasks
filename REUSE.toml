@@ -1,0 +1,10 @@
+# Licensing information for tools that read REUSE (https://reuse.software).
+# The code is under AGPL-3.0-only (LICENSE), with the additional terms in NOTICE.md.
+# The files below are Cronum Studio brand files: they are not under the AGPL.
+version = 1
+
+[[annotations]]
+path = "public/icons/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Martin Andersen (Cronum Studio)"
+SPDX-License-Identifier = "LicenseRef-Cronum-Brand"

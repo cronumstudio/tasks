@@ -1,0 +1,23 @@
+﻿"Date: 2026-11-26+0000"
+"Version: 7.1"
+"Status: 
+0 Normal
+1 Completed
+2 Archived"
+"Folder Name","List Name","Title","Kind","Tags","Content","Is Check list","Start Date","Due Date","Reminder","Repeat","Priority","Status","Created Time","Completed Time","Order","Timezone","Is All Day","Is Floating","Column Name","Column Order","View Mode","taskId","parentId"
+"Work","Website","Prepare the demo","TEXT","client, urgent","Go over the scriptand the screenshots","N","2026-12-01T23:00:00+0000","2026-12-03T23:00:00+0000","P0DT9H0M0S","","5","0","2026-11-20T08:12:00+0000","","-1099511627776","Europe/Madrid","true","false","In progress","1","kanban","6741a0e2f1b2c3d4e5f60001",""
+"Work","Website","Write the copy","TEXT","","","N","","","","","3","0","2026-11-01T09:00:00+0000","","0","Europe/Madrid","","false","To do","0","kanban","6741a0e2f1b2c3d4e5f60002",""
+"Work","Website","Home page","TEXT","","","N","","","","","0","1","2026-11-01T09:00:00+0000","2026-11-25T17:00:00+0000","1099511627776","Europe/Madrid","","false","","","list","6741a0e2f1b2c3d4e5f60003","6741a0e2f1b2c3d4e5f60002"
+"Work","Website","Headline","TEXT","","Short","N","2026-12-10T23:00:00+0000","2026-12-10T23:00:00+0000","","","0","0","2026-11-01T09:00:00+0000","","0","Europe/Madrid","true","false","","","list","6741a0e2f1b2c3d4e5f60004","6741a0e2f1b2c3d4e5f60003"
+"Work","Meetings","Team meeting","TEXT","","","N","2026-11-30T09:00:00+0000","2026-11-30T09:00:00+0000","-PT15M","FREQ=WEEKLY;INTERVAL=1;BYDAY=MO","1","0","2026-11-01T09:00:00+0000","","0","Europe/Madrid","false","false","","","list","6741a0e2f1b2c3d4e5f60005",""
+"Home","🛒Shopping","Groceries","CHECKLIST","","For Saturday▫Milk▪Bread▫Eggs","Y","","","","","0","0","2026-11-01T09:00:00+0000","","0","Europe/Madrid","","false","","","list","6741a0e2f1b2c3d4e5f60006",""
+"Home","House","Pay the rent","TEXT","","","N","2026-11-30T23:00:00+0000","2026-11-30T23:00:00+0000","P0DT9H0M0S,-P0DT15H0M0S","FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=1","0","0","2026-11-01T09:00:00+0000","","-2199023255552","Europe/Madrid","true","false","","","list","6741a0e2f1b2c3d4e5f60007",""
+"Home","House","Water the plants","TEXT","","","N","2026-11-27T23:00:00+0000","2026-11-27T23:00:00+0000","","FREQ=WEEKLY;INTERVAL=1;BYDAY=SA;TT_SKIP=HOLIDAY","0","0","2026-11-01T09:00:00+0000","","-1099511627776","Europe/Madrid","true","false","","","list","6741a0e2f1b2c3d4e5f60008",""
+"Home","House","Change the filter","TEXT","","","N","","","","","0","1","2026-10-01T07:00:00+0000","2026-11-02T18:30:00+0000","0","Europe/Madrid","","false","","","list","6741a0e2f1b2c3d4e5f60009",""
+"Home","House","Service the boiler","TEXT","","","N","","","","","0","2","2026-02-01 08:00:00","2026-03-15 10:20:00","1099511627776","Europe/Madrid","","false","","","list","6741a0e2f1b2c3d4e5f60010",""
+"Home","House","Paint the balcony","TEXT","","","N","","","","","0","-1","2026-11-01T09:00:00+0000","","2199023255552","Europe/Madrid","","false","","","list","6741a0e2f1b2c3d4e5f60011",""
+"","Inbox","Trip ideas","NOTE","","Lisbon in spring
+
+Porto in autumn: São Bento station","N","","","","","0","0","2026-11-01T09:00:00+0000","","-1099511627776","","","false","","","list","6741a0e2f1b2c3d4e5f60012",""
+"","Inbox","Call the bank","TEXT","","","N","2026-12-02T15:30:00+0000","2026-12-02T15:30:00+0000","","","0","0","2026-11-01T09:00:00+0000","","0","","false","false","","","list","6741a0e2f1b2c3d4e5f60013",""
+"","Inbox","Renew the passport","TEXT","","","N","2027-01-14T23:00:00+0000","2027-01-14T23:00:00+0000","","FREQ=YEARLY;INTERVAL=1FREQ=MONTHLY;INTERVAL=6","5","0","2026-11-01T09:00:00+0000","","1099511627776","","true","false","","","list","6741a0e2f1b2c3d4e5f60014",""

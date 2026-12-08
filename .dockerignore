@@ -1,0 +1,10 @@
+data
+node_modules
+.git
+**/.git
+.env
+*.log
+*.db
+*.db-*
+.claude
+backups

@@ -1,0 +1,283 @@
+{
+ "kind": "tasks#taskLists",
+ "items": [
+  {
+   "create_time": "2019-04-11T08:12:05.120Z",
+   "kind": "tasks#tasks",
+   "id": "hElP-Vv_LzDhUZ5XN38n427ceyWOQ1yE",
+   "title": "Default List",
+   "updated": "2026-11-21T09:14:02.511204Z",
+   "items": [
+    {
+     "kind": "tasks#task",
+     "created": "2019-03-14T15:02:41.118Z",
+     "id": "o7I-umC3eJk6OD0Mu4_18A",
+     "title": "Return the library books",
+     "scheduled_time": [
+      {
+       "current": true,
+       "start": "2019-03-14T17:45:00Z"
+      }
+     ],
+     "task_type": "PERSONAL_TASK",
+     "updated": "2023-05-02T10:11:12.334455Z",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/hElP-Vv_LzDhUZ5XN38n427ceyWOQ1yE/tasks/o7I-umC3eJk6OD0Mu4_18A",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "created": "2019-03-14T14:20:09.502Z",
+     "id": "976w8xN3v8Civr02GSvVUn",
+     "title": "Buy coffee filters",
+     "scheduled_time": [
+      {
+       "current": true,
+       "start": "2019-03-14T16:15:00Z"
+      }
+     ],
+     "task_type": "PERSONAL_TASK",
+     "updated": "2023-05-02T10:11:12.334455Z",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/hElP-Vv_LzDhUZ5XN38n427ceyWOQ1yE/tasks/976w8xN3v8Civr02GSvVUn",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "id": "bN6yZViJTJscf1q1KCyITSpPtMKxiWDq",
+     "title": "",
+     "task_type": "PERSONAL_TASK",
+     "updated": "2019-04-11T08:12:06.204118Z",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/hElP-Vv_LzDhUZ5XN38n427ceyWOQ1yE/tasks/bN6yZViJTJscf1q1KCyITSpPtMKxiWDq",
+     "status": "needsAction"
+    }
+   ],
+   "selfLink": "https://www.googleapis.com/tasks/v1/users/@me/lists/hElP-Vv_LzDhUZ5XN38n427ceyWOQ1yE"
+  },
+  {
+   "recurrences": [
+    {
+     "external_reference_task_id": "dzXFuV8nKmrnLsw8twZ0ke",
+     "schedule": {
+      "first_instance_date": "2026-11-23T00:00:00Z",
+      "interval": {
+       "interval_multiplier": 1,
+       "yearly": {
+        "date_of_year": {
+         "month": 11,
+         "day": 23
+        }
+       }
+      },
+      "time_zone": "Europe/Madrid"
+     },
+     "kind": "tasks#taskRecurrence",
+     "created": "2026-11-21T09:20:14.381502Z",
+     "id": "k7iyiiFGfuht7YoPscGbf2",
+     "title": "Anniversary dinner"
+    },
+    {
+     "external_reference_task_id": "wZgBmGWFe6Inf76OLHQ0Lf",
+     "schedule": {
+      "first_instance_date": "2026-11-30T00:00:00Z",
+      "interval": {
+       "interval_multiplier": 1,
+       "monthly": {
+        "monthly_day_of_week": {
+         "week_number": -1,
+         "day_of_week": "MONDAY"
+        }
+       }
+      },
+      "time_zone": "Europe/Madrid"
+     },
+     "kind": "tasks#taskRecurrence",
+     "created": "2026-11-21T09:19:52.904117Z",
+     "id": "lqQj1Py7bJ0v43ckIjwnFn",
+     "title": "Book club"
+    },
+    {
+     "external_reference_task_id": "4Cvqk_lp098DAmcPD_R-gh",
+     "schedule": {
+      "first_instance_date": "2026-11-23T00:00:00Z",
+      "interval": {
+       "interval_multiplier": 1,
+       "monthly": {
+        "day_of_month": 23
+       }
+      },
+      "time_zone": "Europe/Madrid"
+     },
+     "kind": "tasks#taskRecurrence",
+     "created": "2026-11-21T09:19:31.227640Z",
+     "id": "BvkJjXswQyXaVSfaY5y-jq",
+     "title": "Pay the internet bill"
+    },
+    {
+     "external_reference_task_id": "rl-h34s-ke05qd-48d4Tpe",
+     "schedule": {
+      "end_condition": {
+       "instance_number_limit": 30
+      },
+      "first_instance_date": "2026-11-28T00:00:00Z",
+      "interval": {
+       "interval_multiplier": 1,
+       "weekly": {
+        "day_of_week": [
+         "SATURDAY"
+        ]
+       }
+      },
+      "time_zone": "Europe/Madrid"
+     },
+     "kind": "tasks#taskRecurrence",
+     "created": "2026-11-21T09:15:48.660923Z",
+     "id": "MF8cVOsU-lkfV8-QzIObur",
+     "title": "Water the plants"
+    }
+   ],
+   "create_time": "2026-11-21T09:13:30.102771Z",
+   "kind": "tasks#tasks",
+   "id": "9ZIXkWc_UXqiemYcP1CXeF",
+   "title": "Errands",
+   "updated": "2026-11-21T09:21:40.775310Z",
+   "items": [
+    {
+     "kind": "tasks#task",
+     "notes": "Ask about the kitchen tap",
+     "starred": true,
+     "created": "2026-11-21T09:20:33.418806Z",
+     "star_time": "2026-11-21T09:24:05.902117Z",
+     "id": "tiwGfvovOkTSGxD58xLQXn",
+     "title": "Call the plumber",
+     "scheduled_time": [
+      {
+       "current": true,
+       "start": "2026-11-22T23:00:00Z"
+      }
+     ],
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:24:05.913542Z",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/tiwGfvovOkTSGxD58xLQXn",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "created": "2026-11-21T09:20:10.770214Z",
+     "id": "dzXFuV8nKmrnLsw8twZ0ke",
+     "title": "Anniversary dinner",
+     "scheduled_time": [
+      {
+       "current": true,
+       "start": "2026-11-22T23:00:00Z"
+      }
+     ],
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:20:14.420337Z",
+     "task_recurrence_id": "k7iyiiFGfuht7YoPscGbf2",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/dzXFuV8nKmrnLsw8twZ0ke",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "created": "2026-11-21T09:19:48.315590Z",
+     "id": "wZgBmGWFe6Inf76OLHQ0Lf",
+     "title": "Book club",
+     "scheduled_time": [
+      {
+       "current": true,
+       "start": "2026-11-29T23:00:00Z"
+      }
+     ],
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:19:52.951806Z",
+     "task_recurrence_id": "lqQj1Py7bJ0v43ckIjwnFn",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/wZgBmGWFe6Inf76OLHQ0Lf",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "created": "2026-11-21T09:19:22.046319Z",
+     "id": "4Cvqk_lp098DAmcPD_R-gh",
+     "title": "Pay the internet bill",
+     "scheduled_time": [
+      {
+       "current": true,
+       "start": "2026-11-22T23:00:00Z"
+      }
+     ],
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:19:31.270455Z",
+     "task_recurrence_id": "BvkJjXswQyXaVSfaY5y-jq",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/4Cvqk_lp098DAmcPD_R-gh",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "created": "2026-11-21T09:17:02.581932Z",
+     "id": "Wh16vPlmunglalGxcEFmhg",
+     "title": "Renew the passport",
+     "scheduled_time": [
+      {
+       "current": true,
+       "start": "2026-11-23T23:00:00Z"
+      }
+     ],
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:18:11.604228Z",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/Wh16vPlmunglalGxcEFmhg",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "parent": "Wh16vPlmunglalGxcEFmhg",
+     "created": "2026-11-21T09:18:14.093760Z",
+     "id": "y7gevvwHI5ZYw_XiOT9Q29",
+     "title": "Book an appointment",
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:18:14.120385Z",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/y7gevvwHI5ZYw_XiOT9Q29",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "created": "2026-11-21T09:14:50.337104Z",
+     "id": "rl-h34s-ke05qd-48d4Tpe",
+     "title": "Water the plants",
+     "scheduled_time": [
+      {
+       "current": true,
+       "start": "2026-11-27T23:00:00Z"
+      }
+     ],
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:15:48.702519Z",
+     "task_recurrence_id": "MF8cVOsU-lkfV8-QzIObur",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/rl-h34s-ke05qd-48d4Tpe",
+     "status": "needsAction"
+    },
+    {
+     "kind": "tasks#task",
+     "created": "2026-11-21T09:21:36.880241Z",
+     "id": "BGyLg4YldgDapYVTvMXkpT",
+     "title": "Buy batteries",
+     "completed": "2026-11-21T09:21:41.312Z",
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:21:40.775310Z",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/BGyLg4YldgDapYVTvMXkpT",
+     "status": "completed"
+    },
+    {
+     "kind": "tasks#task",
+     "created": "2026-11-21T09:18:20.457013Z",
+     "id": "lom5RAPtFP_W1VPtuCmYs_",
+     "title": "Passport photos",
+     "completed": "2026-11-21T09:18:24.640Z",
+     "task_type": "PERSONAL_TASK",
+     "updated": "2026-11-21T09:18:23.998671Z",
+     "selfLink": "https://www.googleapis.com/tasks/v1/lists/9ZIXkWc_UXqiemYcP1CXeF/tasks/lom5RAPtFP_W1VPtuCmYs_",
+     "status": "completed"
+    }
+   ],
+   "selfLink": "https://www.googleapis.com/tasks/v1/users/@me/lists/9ZIXkWc_UXqiemYcP1CXeF"
+  }
+ ]
+}

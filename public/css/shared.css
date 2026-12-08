@@ -1,0 +1,79 @@
+/* A list's public page (shared.html, js/shared-page.js), over the kit's tokens and base
+   (suite/tokens.css, suite/kit.css): Cronum's cream ground and ink, and the list's own colour
+   for its mark, its circles and its numbers. One column, on any width: nothing scrolls sideways,
+   a long title wraps. */
+
+/* The page's frame (its ground, the column, the bar, the hero, the footer, embedded, gone) is the kit's
+   (suite/public-page.css, linked before this sheet); this one draws the list. */
+.sp {
+  --list: var(--kit-accent);
+  --sp-accent: var(--list);
+  --sp-color: var(--list);
+}
+/* Icons, the app's (util.js, .ico) and the kit's: 1em, a stroke in the text's colour. */
+.sp .ico, .sp .kit-icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; vertical-align: -0.125em; }
+
+/* ---------------------------------- hero ---------------------------------- */
+
+/* The hero, its mark, name and numbers, are the kit's (public-page.css), in the list's colour:
+   its numbers no wider than a phone's. */
+.sp-stats { max-width: 360px; }
+
+/* -------------------------------- sections -------------------------------- */
+
+.sp-group + .sp-group { margin-top: 18px; }
+.sp-group__name { margin: 0 0 8px; font-size: 15px; font-weight: 650; color: var(--group); overflow-wrap: anywhere; }
+.sp-empty, .sp-more { color: var(--kit-muted); font-size: 14px; margin: 8px 0 0; }
+.sp-empty { text-align: center; padding: 18px 0; }
+
+/* ---------------------------------- tasks ---------------------------------- */
+
+.sp-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sp-task {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start;
+  background: var(--kit-panel);
+  border: 1px solid var(--kit-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+/* The circle of a task, as the app draws it: here it only shows, it can't be ticked. */
+.sp-check {
+  width: 20px; height: 20px; margin-top: 1px; border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--group, var(--list)) 70%, var(--kit-border));
+  display: grid; place-items: center; font-size: 12px;
+}
+.sp-task.is-done .sp-check { background: var(--kit-muted); border-color: var(--kit-muted); color: var(--kit-bg); }
+.sp-task__body { min-width: 0; }
+.sp-task__head { display: flex; align-items: flex-start; gap: 8px; }
+.sp-task__title { flex: 1; min-width: 0; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.sp-task.is-done .sp-task__title { color: var(--kit-muted); text-decoration: line-through; }
+.sp-task__star { flex: none; color: var(--kit-accent); font-size: 17px; line-height: 1; }
+.sp-task__star .ico { fill: currentColor; }
+.sp-task__meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+  margin-top: 4px; font-size: 13px; color: var(--kit-muted);
+}
+.sp-task__due { display: inline-flex; align-items: center; gap: 4px; }
+.sp-task__due.overdue { color: var(--kit-danger); font-weight: 600; }
+.sp-task__due.today { color: var(--kit-accent); font-weight: 600; }
+.sp-task__qty { font-weight: 600; }
+
+/* Its steps, under it: done ones last, crossed out. */
+.sp-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.sp-step { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.sp-step__check {
+  flex: none; width: 13px; height: 13px; margin-top: 3px; border-radius: 50%;
+  border: 1.5px solid var(--kit-muted);
+}
+.sp-step.is-done { color: var(--kit-muted); text-decoration: line-through; }
+.sp-step.is-done .sp-step__check { background: var(--kit-muted); }
+
+/* What was done, folded under what is left. */
+.sp-done summary { cursor: pointer; width: max-content; max-width: 100%; }
+.sp-done[open] summary { margin-bottom: 12px; }
+
+/* -------------------------------- embedded -------------------------------- */
+
+/* Embedded where its owner's plan doesn't embed: the kit's card (with the foot under it), in the
+   frame's middle. */
+.sp-refused { margin: 18vh auto 0; }

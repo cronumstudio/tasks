@@ -1,0 +1,1229 @@
+/* =========================================================
+   Tasks — what is its own, over the suite's web kit
+   (/suite/tokens.css and /suite/kit.css, linked before this file):
+   the frame, sign-in, Settings, dialogs of the suite, notices and the
+   brand's colours and fonts are the kit's. What is here is the
+   sidebar's lists, the list, the tasks and their detail, and Tasks'
+   own dialogs. Visual reference: Microsoft To Do. Mobile first.
+   ========================================================= */
+
+/*
+ * Tasks' own tokens; the rest are the kit's own names (--kit-panel,
+ * --kit-muted, --kit-faint, --look-r-md…). Text that is read is --kit-muted at
+ * the faintest; --kit-faint is for placeholders, what is done and an empty
+ * slot, as in the other modules. The accent is Tasks' coral from
+ * tokens.css (#CC3718 on light, #F0694B with ink on dark: deeper than the
+ * coral of before, so that it reads as a link and carries its text), the
+ * greys have the coral's hue, and yolk marks «now» (My Day) and nothing else.
+ * Both themes come from the kit, which follows <html data-theme>.
+ */
+:root {
+  /* Inside a list its own colour rules (views.js sets --accent there, with
+     white on it); this is the outer one: buttons, My Day, the views. */
+  --accent: var(--kit-accent);
+  --accent-soft: var(--kit-accent-soft);
+  --on-accent: var(--kit-on-accent);
+
+  /* "Important" is the app's coral; "My Day" is yolk (flat: it is small), and
+     the "Tomorrow" text a deeper yolk to read on the page. A row's swipe has
+     the kit's colours (swipe.js). */
+  --star: var(--app);
+  --sun: var(--kit-now);
+  --sun-text: var(--kit-now-text);
+
+  /* A task row's shadow, softer than the kit's for a card. */
+  --shadow-1: 0 1px 2px rgba(40, 24, 16, .06), 0 1px 3px rgba(40, 24, 16, .1);
+
+  /* The home indicator's gap at the bottom, which the device declares itself (34
+     on an iPhone with a dynamic island, 0 on one with nothing). It is reserved
+     with `max(fixed, this)`, never by adding: the design margin only acts when
+     there is nothing to avoid. Tasks' own name for the kit's, because a cropped
+     iOS canvas sets it to 0 (below, data-canvas). */
+  --safe-b: var(--kit-safe-bottom);
+}
+
+:root[data-theme="dark"] {
+  --star: var(--kit-accent);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+}
+/* Cronum Work's Clean look (suite-core kit.css): the rows' shadow without the warm brown. */
+:root[data-look="clean"]:not([data-theme="dark"]) { --shadow-1: 0 1px 2px rgba(0, 0, 0, .04); }
+
+/*
+ * A list's colour reaches the kit's controls in it (the round check, a primary
+ * button, a pressed chip, the selection and the caret): inside the list and its
+ * task, the kit's accent is the one views.js paints there (paintListColour).
+ */
+.content, .detail {
+  --kit-accent: var(--accent);
+  --kit-accent-soft: var(--accent-soft);
+  --kit-on-accent: var(--on-accent);
+}
+
+/* The page's font, colours, size and line height are the kit's (its body), and so are the page
+   that stays put under its frame, the tap without a wait or a flash and the frame's controls that a
+   long press doesn't select. */
+
+/* Tasks' own controls aren't selected on a long press either; the text of the tasks is. */
+.list-header, .add-task, .task-actions, .detail-foot {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Fields are the kit's (field(), .kit-input), in dialogs and in the detail: no look of Tasks' own
+   for every input. The ones that go "bare" (the title, the add bar, a step) have their class. */
+input::placeholder, textarea::placeholder { color: var(--kit-faint); }
+select { cursor: pointer; }
+input[disabled], select[disabled], textarea[disabled] { opacity: .6; cursor: not-allowed; }
+
+/* --------------------------- base controls ---------------------------- */
+
+/* The buttons, icon buttons, chips, swatches, round checks, avatars, segmented
+   choices, empty views and group headings are the kit's (kit.css, "shared
+   components"); what is here is Tasks' on top of them. */
+
+/* Fields side by side in a dialog (the kit's field()), a button beside them as wide as its words. */
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; min-width: 0; }
+
+/* ------------------------------- frame -------------------------------- */
+
+/*
+ * The kit's frame (shell.js) with Tasks in it (frame.js). From 960 px the task opens as a column
+ * on the right of the list, and the list takes the whole width while none is open: the kit's
+ * `detail: 'column'` (kit.css), folded or not. Below, the kit's two screens.
+ *
+ * The sidebar's width is the kit's (--kit-side-width): 260px on its own, and
+ * wider in a host (suite-core host.js), which adds the rail of its modules
+ * beside it.
+ *
+ * The frame is also Tasks' container (`tasks`): what is narrow in Tasks asks
+ * it, not the screen (`@container tasks`). On its own page the frame is the
+ * whole screen, so it is the same; in a window of Cronum Work it is the window.
+ */
+.kit-app.tasks-frame { container-name: kit-app tasks; }
+
+/* The list and the task fill their pane, and scroll inside it themselves. */
+.kit-app .kit-pane.tasks-pane { overflow: hidden; }
+
+/* Settings → Your AI: an ask for each kind of person, who it is for first; the guide under them. */
+
+/* A probe of Settings → About, measured and taken away at once. */
+.tasks-probe { position: fixed; inset-inline-start: 0; top: 0; width: 0; visibility: hidden; }
+.tasks-screen summary { cursor: pointer; color: var(--kit-muted); font-weight: 600; }
+.tasks-screen p { margin: 6px 0 0; font-size: var(--look-footnote); overflow-wrap: anywhere; }
+
+/* Settings → Lists: one's own category templates, the name to rename it in place. */
+.tasks-template-row { display: flex; align-items: center; gap: 10px; }
+.tasks-template-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.tasks-template-main .kit-input { width: 100%; min-width: 0; }
+
+/* The start failed: a notice over everything, with a reload. */
+.boot-failed { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 24px; background: var(--kit-bg); }
+
+/* ------------------------------ sidebar ------------------------------- */
+
+/*
+ * What Tasks puts in the kit's sidebar (the `nav-parts` part), under the kit's search: the views,
+ * then the lists under their section's label and in their groups, laid out as the kit lays out
+ * its own entries; the views and the lists are the kit's entries (kit-nav__item), with Tasks'
+ * emoji and shared mark on the lists, and the groups are the kit's (navGroup). The kit's nav
+ * scrolls it all, over its foot (the + and the trash), as in every module.
+ */
+.kit-side__nav.tasks-side {
+  /* Same as the task area: this is where the gesture that closes the menu starts. */
+  touch-action: pan-y;
+}
+.tasks-nav, .smart-views, .sidebar-lists, .sidebar-loose { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+
+/* A list of Tasks is the kit's entry (navItem): its emoji, the kit's shared mark, how many are left.
+   A public one: the globe on the top corner, the shared mark keeping the bottom one. */
+.kit-nav__shared.nav-public { inset-block: -5px auto; }
+/* Its icon, for whoever only looks at the list: the same place, nothing to press. */
+.h-list-icon { cursor: default; }
+.public-chip .kit-icon { width: 13px; height: 13px; }
+
+/* Every fold's arrow in a list (a category, the completed, the steps done): the kit's chevron, as
+   wide as the one of the kit's groups of lists, pointing at what it folds while it is open. */
+.fold-caret { display: inline-grid; place-items: center; flex: none; }
+.fold-caret .kit-icon { width: 14px; height: 14px; transition: transform .2s ease; }
+[aria-expanded="true"] > .fold-caret .kit-icon { transform: rotate(90deg); }
+
+
+/* ------------------------------ content ------------------------------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;          /* nothing in here can widen the screen */
+  position: relative;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 220px),
+    var(--kit-bg);
+}
+/* The Clean look keeps the list's colour for its accents only: a plain page under the header. */
+:root[data-look="clean"] .content { background: var(--kit-bg); }
+
+.list-header {
+  /* It holds the kit's head (shell.head), which keeps the clock's gap and its own room. */
+  flex: 0 0 auto;            /* fixed: it never goes away with the scroll */
+  min-width: 0;
+}
+/* Over the list's tint, as the header always was; the list's name is the head's title. */
+.list-header > .kit-head { background: transparent; }
+.list-header .kit-head__title:empty { display: none; }
+.list-header .header-title { flex: 1 1 auto; font-size: var(--look-large-title); }
+.list-header .header-title .h-icon .kit-icon { width: 22px; height: 22px; }
+.list-header .header-sub { margin-top: 6px; }
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--kit-font-display);
+  font-size: max(26px, var(--look-large-title));
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin: 0;
+  min-width: 0;
+}
+.header-title .h-icon { font-size: var(--look-title1); display: inline-grid; place-items: center; color: var(--accent); }
+.header-title .h-icon .kit-icon { width: 26px; height: 26px; }
+.header-title .h-icon.kit-now { color: var(--kit-now); }
+.header-title .h-name {
+  flex: 1 1 auto;
+  min-width: 0;              /* lets it shrink on narrow screens */
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 2px 4px;
+  border-radius: var(--look-r-sm);
+  font: inherit;
+  /* An input takes no letter-spacing from its parent: the name was looser than every other head's title. */
+  letter-spacing: inherit;
+  color: inherit;
+  box-shadow: none;
+}
+.header-title .h-name:focus { outline: 2px solid var(--accent); background: var(--kit-panel); }
+.header-sub {
+  color: var(--kit-muted);
+  font-size: var(--look-subhead);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* The list's group, tinted like its heading in the sidebar. */
+.kit-chip.group-chip {
+  border-color: color-mix(in srgb, var(--group-color) 45%, transparent);
+  background: color-mix(in srgb, var(--group-color) 13%, transparent);
+  color: color-mix(in srgb, var(--group-color) 55%, var(--kit-text));
+  font-weight: 600;
+  max-width: min(100%, 16em);  /* a long name is cut, and the count stays beside it */
+  min-width: 0;
+}
+.group-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-theme="dark"] .kit-chip.group-chip {
+  background: color-mix(in srgb, var(--group-color) 18%, transparent);
+  color: color-mix(in srgb, var(--group-color) 45%, #ffffff);
+}
+
+.task-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;        /* the only zone that scrolls, and only vertically */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* It only scrolls vertically, so it has to be said: without this it inherits
+     `manipulation` from `body`, which lets the browser keep the horizontal gestures
+     too. And the gesture that opens the menu starts right here, on the left edge —
+     the system took it away at 40 or 50 pixels and the panel went back in. The
+     rows already had their `pan-y`; the gap between them did not, which is why it
+     failed sometimes and not others. */
+  touch-action: pan-y;
+  /* Room under the head's line: the first card touched it. A heading that comes first (My Day's)
+     brings its own. */
+  padding: 12px var(--look-gutter) 12px;
+  scrollbar-width: thin;
+}
+.task-area > .kit-group-title:first-child { margin-top: 0; }
+.task-area::-webkit-scrollbar { width: 10px; }
+.task-area::-webkit-scrollbar-thumb { background: var(--kit-border-strong); border-radius: var(--look-r-sm); }
+
+/* Sections of a list (bakery, cleaning, Home Assistant…).
+   Each one with its category's colour, to see at a glance where it
+   starts and where it ends. The section is the card and its rows are lines in it:
+   with a card for each row inside a box for each section, a phone showed two
+   sections and a half of a shopping list. */
+.section-group {
+  --section-bg: color-mix(in srgb, var(--section) 6%, var(--kit-panel));
+  margin: calc(max(22px, var(--look-section)) / 2) 0 6px;
+  border-radius: var(--look-r-lg);
+  background: var(--section-bg);
+  border: 1px solid color-mix(in srgb, var(--section) 22%, transparent);
+  overflow: hidden;
+}
+.section-group:first-child { margin-top: 6px; }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  background: color-mix(in srgb, var(--section) 16%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--section) 20%, transparent);
+  /* It is a <button>: its button-ness has to be removed and its width given back,
+     or the header shrinks to the size of its text. */
+  width: 100%;
+  border-top: none;
+  border-inline-start: none;
+  border-inline-end: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+/* Folded, the band is the whole card: no line under it. */
+.section-head[aria-expanded="false"] { border-bottom: 0; }
+.section-head .fold-caret { color: color-mix(in srgb, var(--section) 55%, var(--kit-text)); }
+.section-name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--look-headline);
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: color-mix(in srgb, var(--section) 55%, var(--kit-text));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.section-count {
+  flex: 0 0 auto;
+  font-size: var(--look-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: var(--section);
+  border-radius: 999px;
+  padding: 1px 9px;
+  opacity: .9;
+}
+/* Its rows: no card of their own, a hairline between them, and the star and the sun
+   reaching into the row's padding instead of making it taller (in line with the title). */
+.section-group .task-list { gap: 0; }
+.section-group .task-list > .task-row.leaving { margin-block-start: 0; }
+.section-group .task-row { border: 0; border-radius: 0; box-shadow: none; background: var(--section-bg); }
+.section-group .task-row + .task-row { border-top: 1px solid color-mix(in srgb, var(--section) 14%, var(--kit-border)); }
+.section-group .task-inner { padding-block: 10px; background: var(--section-bg); }
+.section-group .task-actions { margin-block: -5px; }
+
+/* In dark mode, the section's colour has to lighten to read well. */
+:root[data-theme="dark"] .section-name {
+  color: color-mix(in srgb, var(--section) 55%, #ffffff);
+}
+:root[data-theme="dark"] .section-group {
+  --section-bg: color-mix(in srgb, var(--section) 10%, var(--kit-panel));
+}
+
+/* -------------------------------- tasks -------------------------------- */
+
+.task-list { display: flex; flex-direction: column; gap: 6px; }
+
+.task-row {
+  position: relative;
+  background: var(--kit-panel);
+  border: 1px solid var(--kit-border);
+  border-radius: var(--look-r-md);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  animation: pop-in .18s ease;
+}
+/* Drawn again the same, a row stays still: only what is new comes in (views.js, renderMain). */
+.task-row.stays { animation: none; }
+/* Ticked, then it goes: it fades and folds and the rows below slide up into its place (views.js, leave). */
+.task-row.leaving, .sub-row.leaving {
+  height: 0 !important; opacity: 0; border-width: 0; padding-block: 0; pointer-events: none; overflow: hidden;
+  transition: height .24s cubic-bezier(.32, .72, 0, 1), opacity .16s ease, margin .24s cubic-bezier(.32, .72, 0, 1),
+    border-width .24s, padding .24s;
+}
+/* The list's gap goes with it, or the row below would stop short. */
+.task-list > .task-row.leaving { margin-block-start: -6px; }
+.sub-list > .sub-row.leaving { margin-block-start: -2px; }
+/* A folded Completed whose count grew: a nod, so the task is seen arriving somewhere. */
+.kit-group-title.bump { animation: group-bump .5s ease; transform-origin: 0 50%; }
+@keyframes group-bump { 40% { transform: scale(1.06); color: var(--accent); } }
+
+/* Open in the detail (views.js markOpenRow): the kit's soft background (.kit-list-row), on what a finger
+   slides too, over the panel so the colour of a swipe never shows through it. */
+.task-row[aria-current="true"], .task-row[aria-current="true"] .task-inner {
+  background: linear-gradient(var(--kit-accent-soft), var(--kit-accent-soft)), var(--kit-panel);
+}
+
+/* What a finger slides across the row (the kit's rowSwipe, views.js), over the colour of what
+   letting go will do: it has a background of its own. The row's pan-y is the kit's too (.kit-swipe). */
+.task-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: max(12px, var(--look-row-gap));
+  padding: var(--look-row-y) 14px;
+  background: var(--kit-panel);
+  position: relative;
+}
+
+/* The round check is the kit's (with a list's colour, above): level with the
+   title's first line, and a bounce when tapped. A step's is smaller (.sub-row). */
+.kit-round-check { margin-top: 2px; }
+.kit-round-check.pulse { animation: check-pop .32s ease; }
+
+.task-body { flex: 1; min-width: 0; cursor: pointer; }
+.task-title {
+  word-break: break-word;
+  transition: color .2s;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* The text must be able to shrink so as to wrap onto several lines by itself.
+   Without this it keeps its natural width, does not fit next to the number and
+   `flex-wrap` drops it whole: the number was left alone on top and the text
+   below. With `align-items: baseline`, the number lines up with the first line. */
+.task-title .task-text { flex: 1; min-width: 0; }
+
+/* Quantity of the entry: "3 ud", "200 g". It lives with the sun and the star, on the
+   right of the row, and is tapped to adjust it. */
+.qty {
+  flex: 0 0 auto;
+  font-size: var(--look-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: none;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  cursor: pointer;
+  min-height: 26px;
+}
+.qty:active { transform: scale(.94); }
+.qty:disabled { cursor: default; }
+/* No quantity yet: a discreet invitation, not one more element to read. */
+.qty.vacio {
+  color: var(--kit-faint);
+  background: transparent;
+  border: 1px dashed var(--kit-border-strong);
+  font-weight: 600;
+  padding: 3px 8px;
+}
+.task-row.done .qty { color: var(--kit-faint); background: var(--kit-hover); }
+
+/* Quantity editor anchored to the bubble. */
+.qty-pop {
+  position: fixed;
+  z-index: 120;
+  background: var(--kit-panel);
+  border: 1px solid var(--kit-border);
+  border-radius: var(--look-r-md);
+  box-shadow: var(--kit-shadow-high);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fade-in .12s ease;
+}
+.qty-pop-row { display: flex; align-items: center; gap: 6px; }
+.qty-step {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid var(--kit-border);
+  background: var(--kit-hover);
+  border-radius: var(--look-r-md);
+  font-size: var(--look-title3);
+  line-height: 1;
+  cursor: pointer;
+  color: var(--kit-text);
+}
+.qty-step:active { transform: scale(.94); }
+.qty-pop .qty-amount {
+  width: 72px;
+  text-align: center;
+  font-size: max(17px, var(--look-body));          /* below 16 the iPhone zooms in */
+  font-variant-numeric: tabular-nums;
+  padding: 8px 4px;
+  border: 1px solid var(--kit-border);
+  border-radius: var(--look-r-md);
+  background: var(--kit-panel);
+}
+.qty-pop select {
+  padding: 8px 6px;
+  border: 1px solid var(--kit-border);
+  border-radius: var(--look-r-md);
+  background: var(--kit-panel);
+  max-width: 92px;
+}
+.qty-clear { align-self: stretch; }
+
+/* Quantity row: the number rules and the unit takes just what it needs.
+   With more specificity than ".detail-section select { width: 100% }", which otherwise
+   took all the width and pushed the number (and the panel) out of view. */
+.detail-section .qty-row { display: flex; gap: 10px; align-items: center; }
+.detail-section .qty-row input[type="number"] {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  font-size: max(17px, var(--look-body));              /* comfortable for typing on mobile */
+  font-variant-numeric: tabular-nums;
+}
+.detail-section .qty-row select {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 96px;
+  max-width: 42%;
+}
+.detail-section .qty-row .kit-btn { flex: 0 0 auto; }
+
+/* Units editor of the list's settings */
+.units-editor {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  background: var(--kit-hover);
+  border: 1px solid var(--kit-border);
+  border-radius: var(--look-r-sm);
+}
+.units-label { display: block; font-size: var(--look-footnote); color: var(--kit-muted); margin-bottom: 8px; }
+.unit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.unit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--kit-panel);
+  border: 1px solid var(--kit-border-strong);
+  border-radius: 999px;
+  padding: 3px 6px 3px 11px;
+  font-size: var(--look-footnote);
+  font-weight: 600;
+}
+.unit-chip .unit-x {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--kit-faint);
+  font-size: var(--look-caption2);
+  line-height: 1;
+  padding: 3px 4px;
+  border-radius: 50%;
+}
+.unit-chip .unit-x:hover { color: var(--kit-danger); background: var(--kit-hover); }
+/* The kit's × in the small buttons that take something away: drawn, at the size the character had. */
+:is(.unit-x, .tpl-chip-x, .sug-forget) .kit-icon { display: block; width: 1em; height: 1em; }
+.adjunto-x .kit-icon { width: 13px; height: 13px; }
+.unit-new { flex: 1 1 auto; min-width: 0; }
+.task-row.done .task-title { color: var(--kit-faint); text-decoration: line-through; }
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 3px;
+  font-size: var(--look-footnote);
+  color: var(--kit-muted);
+  align-items: center;
+}
+.task-meta .due.overdue { color: var(--kit-danger); font-weight: 600; }
+.task-meta .due.today { color: var(--accent); font-weight: 600; }
+.task-meta .remind { color: var(--kit-muted); }
+.task-meta .repeat { color: var(--kit-muted); }
+/* Whom a task is for: edged in the list's colour, so it is not taken for the
+   bubble of who added it, which is drawn the same way. */
+.task-meta .kit-chip.assignee { border-color: var(--accent); background: var(--accent-soft); color: var(--kit-text); }
+/* Same tone as the lit sun: it is the same mark, for another day. */
+.task-meta .manana { color: var(--sun-text); font-weight: 600; }
+.prio {
+  font-weight: 700;
+  font-size: var(--look-caption2);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.prio.high { color: var(--kit-danger); }
+.prio.medium { color: var(--kit-warn); }
+.prio.low { color: var(--kit-muted); }
+
+.task-actions { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+
+/* "Important" star */
+/* Star (important) and sun (My Day).
+   Text glyphs, not emoji: that way they can be given colour and size. The
+   active state is told apart by colour and background, not by a different icon. */
+/* Drawn icons: they measure 1em, so the size is still set with
+   `font-size`, but unlike the ★ and ☀︎ characters they take up exactly the
+   same on any system. */
+.ico {
+  width: 1em;
+  height: 1em;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+/* Marked, they are filled. The sun only inside: its rays are lines, with nothing to fill. */
+.star.on .ico, .sun.on .ico { fill: currentColor; }
+
+.star, .sun {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: var(--look-title3);
+  line-height: 1;
+  padding: 5px 7px;
+  border-radius: var(--look-r-sm);
+  color: var(--kit-faint);
+  transition: color .15s, background .15s, transform .12s;
+}
+.star:hover, .sun:hover { background: var(--kit-hover); color: var(--kit-muted); }
+.star:active, .sun:active { transform: scale(1.2); }
+.star:disabled, .sun:disabled { cursor: default; opacity: .3; }
+
+.star.on {
+  color: var(--star);
+  background: color-mix(in srgb, var(--star) 15%, transparent);
+}
+.sun.on {
+  color: var(--sun);
+  background: color-mix(in srgb, var(--sun) 15%, transparent);
+}
+.star.on:hover { color: var(--star); }
+.sun.on:hover { color: var(--sun); }
+
+.star.big, .sun.big { font-size: var(--look-title2); padding: 7px 9px; }
+
+/* On small screens, a little bigger still. */
+@container tasks (max-width: 860px) {
+  .star, .sun { font-size: var(--look-title2); padding: 6px 8px; }
+  .star.big, .sun.big { font-size: var(--look-title1); }
+}
+
+/* Collapsible group (completed): the kit's heading, as a button that does not look like one. */
+.kit-group-title.toggle {
+  gap: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.kit-group-title.toggle:hover { color: var(--kit-text); }
+/* «Show more» under a list's recent completed ones (views.js showMoreDone). */
+.done-more { margin: 4px 0 8px; }
+
+/* "Completed": the kit's pressed chip while they are shown; the list's colour on hover. */
+.toggle-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Suggestions of the add field */
+.add-wrap { position: relative; }
+
+.suggestions {
+  position: absolute;
+  inset-inline-start: var(--look-gutter);
+  inset-inline-end: var(--look-gutter);
+  bottom: calc(100% - 4px);
+  background: var(--kit-panel);
+  border: 1px solid var(--kit-border);
+  border-radius: var(--look-r-md);
+  box-shadow: var(--kit-shadow-high);
+  max-height: min(46dvh, 340px);
+  overflow-y: auto;
+  z-index: 30;
+  padding: 4px;
+  animation: pop-in .14s ease;
+}
+/* The kit's small capitals (its eyebrow's measure), as a row with its button. */
+.suggestions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 4px;
+  font-size: var(--kit-eyebrow-size);
+  font-weight: var(--kit-eyebrow-weight);
+  text-transform: uppercase;
+  letter-spacing: var(--kit-eyebrow-spacing);
+  color: var(--kit-muted);
+}
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: var(--look-item-y) 10px;
+  border-radius: var(--look-r-sm);
+  cursor: pointer;
+  text-align: start;
+  font-size: var(--look-body);
+}
+.suggestion.on { background: var(--accent-soft); }
+.sug-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sug-cat { font-size: var(--look-caption); flex: 0 0 auto; }
+.sug-uses {
+  font-size: var(--look-caption);
+  color: var(--kit-muted);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+/* On a touch screen the bin is always in view, faint. Revealing it on `:hover`
+   cost a second tap on the iPhone: the first one "hovers", the bin appears, and
+   Safari takes that as a menu opening and keeps the click. */
+.sug-forget { opacity: .4; font-size: var(--look-footnote); flex: 0 0 auto; padding: 0 2px; }
+.suggestion.on .sug-forget { opacity: .6; }
+@media (hover: hover) and (pointer: fine) {
+  .suggestion:hover { background: var(--accent-soft); }
+  .sug-forget { opacity: 0; }
+  .suggestion:hover .sug-forget, .suggestion.on .sug-forget { opacity: .6; }
+  .sug-forget:hover { opacity: 1; }
+}
+
+/* "Where does it go?": over the add field, in the flow and not floating
+   like the suggestions, so it never covers what was just added. The categories
+   go down a line when they do not fit: on a phone nothing scrolls sideways. */
+.ask-category {
+  margin: 0 var(--look-gutter) 8px;
+  padding: 8px 10px 10px 14px;
+  background: var(--kit-panel);
+  border: 1px solid var(--kit-border);
+  border-radius: var(--look-r-md);
+  box-shadow: var(--kit-shadow);
+  animation: pop-in .14s ease;
+}
+.ask-cat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+/* Two lines at most: a long title must not push the add bar off the screen. */
+.ask-cat-q {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--look-headline);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.ask-cat-more {
+  flex: 0 0 auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--look-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ask-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  /* A list set up for the shopping has 30 sections: room for most of them,
+     and still a good part of the screen for the list. The keyboard, below,
+     leaves less. */
+  max-height: min(36dvh, 280px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ask-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--kit-faint)) 40%, var(--kit-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cat-color, var(--kit-faint)) 11%, var(--kit-panel));
+  color: color-mix(in srgb, var(--cat-color, var(--kit-faint)) 50%, var(--kit-text));
+  font-size: var(--look-footnote);
+  font-weight: 600;
+  cursor: pointer;
+}
+:root[data-theme="dark"] .ask-cat-chip {
+  background: color-mix(in srgb, var(--cat-color, var(--kit-faint)) 18%, var(--kit-panel));
+  color: color-mix(in srgb, var(--cat-color, var(--kit-faint)) 40%, #ffffff);
+}
+.ask-cat-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-cat-chip.new {
+  border-style: dashed;
+  border-color: var(--kit-border-strong);
+  background: transparent;
+  color: var(--kit-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ask-cat-chip:hover { filter: brightness(.96); }
+  :root[data-theme="dark"] .ask-cat-chip:hover { filter: brightness(1.15); }
+}
+.ask-cat-new { display: flex; align-items: center; gap: 6px; }
+.ask-cat-name { flex: 1; min-width: 0; }
+
+/* A template's categories in the new-list dialog: the colours of the
+   question's chips, each with its ✕ to take it off before creating. The
+   Supermarket's has 30, so they scroll inside instead of pushing the rest. */
+.tpl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+  max-height: min(30dvh, 220px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.tpl-chips[hidden] { display: none; }
+.tpl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px 4px 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--kit-faint)) 40%, var(--kit-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cat-color, var(--kit-faint)) 11%, var(--kit-panel));
+  color: color-mix(in srgb, var(--cat-color, var(--kit-faint)) 50%, var(--kit-text));
+  font-size: var(--look-footnote);
+  font-weight: 600;
+}
+:root[data-theme="dark"] .tpl-chip {
+  background: color-mix(in srgb, var(--cat-color, var(--kit-faint)) 18%, var(--kit-panel));
+  color: color-mix(in srgb, var(--cat-color, var(--kit-faint)) 40%, #ffffff);
+}
+.tpl-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tpl-chip-x {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: .65;
+  cursor: pointer;
+  font-size: var(--look-caption2);
+  line-height: 1;
+  padding: 5px 6px;
+  border-radius: 50%;
+}
+.tpl-chip-x:hover { opacity: 1; color: var(--kit-danger); background: var(--kit-hover); }
+
+/* The add bar is the kit's card (addBar, parts.js), fixed at the bottom and always in sight; its
+   gap below counts Tasks' own home indicator room (--safe-b, 0 on a cropped canvas). */
+.add-task { margin-block-end: max(16px, var(--safe-b)); }
+/* Add says its word; its + (parts.js) only on a narrow bar, below. */
+.add-submit > .kit-icon { display: none; }
+
+/* ---------------------------- detail panel ----------------------------- */
+
+/* The kit's detail pane holds it: a screen of its own on a phone, the column
+   on the right of the list from 960 px (see the frame, above). */
+.detail {
+  height: 100%;
+  background: var(--kit-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.detail-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;        /* nothing in here can move the panel */
+  /* The room of Projects' detail: 12 above, the common margin at the sides. */
+  padding: 12px var(--look-gutter) 18px;
+  overscroll-behavior: contain;
+}
+/* The task's head is the kit's (shell.head, over a detail): its list, as Projects' says its
+   project, how its last change went (saveState), and ×. */
+.detail-list { flex: 1; min-width: 0; font-size: var(--look-footnote); color: var(--kit-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Who made it and who changed it (the kit's stamps), fixed under the scroll. */
+.detail-foot {
+  border-top: 1px solid var(--kit-border);
+  padding: var(--look-bar-y) var(--look-gutter) max(12px, var(--safe-b));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.detail-title-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+.detail-title {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: var(--look-r-sm);
+  padding: 6px 8px;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  min-height: 38px;
+}
+:root[data-look="clean"] .detail-title { font-size: var(--look-title2); }
+.detail-title:focus { border-color: var(--accent); background: var(--kit-hover); }
+
+.sub-list { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 4px; }
+/* Header of the steps already done. The top margin of a group's heading is
+   meant to separate blocks in the central list; here, inside the panel,
+   it leaves an odd gap. */
+.sub-hechas { margin: 2px 2px 4px; }
+
+/* Thumbnail of a file in the trash: you have to be able to see what it is before
+   deciding whether to delete it for good. */
+/* With a category pinned, the button shows it: an invisible state means adding
+   four things to Bakery by accident. */
+#pin-cat-btn.fijada {
+  background: var(--kit-hover);
+  box-shadow: 0 0 0 1.5px currentColor inset;
+}
+
+.trash-thumb {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: var(--look-r-sm);
+  border: 1px solid var(--kit-border);
+  cursor: zoom-in;
+  flex: 0 0 auto;
+}
+
+/* Number so that a task or a subtask can be quoted ("fix #7").
+   Fixed-width digits aligned to the right so that, going down the list,
+   they all fall in the same column and read in one sweep — but without reserving
+   extra room: the text is what one comes to read. */
+.num {
+  flex: 0 0 auto;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--look-footnote);
+  color: var(--kit-faint);
+  white-space: nowrap;
+}
+.task-title .num { padding-top: 1px; }
+.sub-row .num { padding-top: 4px; }
+/* `align-items: flex-start` and not `center`: with the text on two or three lines,
+   centring left the checkbox floating halfway up the paragraph. */
+.sub-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 4px; border-radius: var(--look-r-sm); animation: pop-in .18s ease; }
+/* Drawn again the same, a step stays still: only one new, or ticked into the done ones, comes in. */
+.sub-row.stays { animation: none; }
+.sub-row:hover { background: var(--kit-hover); }
+/* A step's circle, smaller: its tick too, lifted as much as it hangs at this size. */
+.sub-row .kit-round-check { width: 17px; height: 17px; margin-top: 3px; --kit-tick-lift: 1.8px; }
+.sub-row .kit-round-check::after { width: 8px; height: 5px; }
+/* The step's text is a field, but it does not look like one until it is touched:
+   otherwise the subtask list would look like a form. */
+.sub-row .sub-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--look-body);
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  border-radius: var(--look-r-sm);
+  /* It is a textarea that must not look like one: it grows with the text, with no
+     resize handle and without the minimum height that the notes' ones carry. */
+  min-height: 0;
+  height: auto;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.35;
+  font-family: inherit;
+  word-break: break-word;
+}
+.sub-row .sub-title:focus {
+  background: var(--kit-panel);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.sub-row.done .sub-title { color: var(--kit-faint); text-decoration: line-through; }
+.sub-add {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 4px;
+}
+.sub-add input {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid var(--kit-border);
+  background: transparent;
+  outline: none;
+  padding: 4px 0;
+  font-size: var(--look-body);
+}
+.sub-add input:focus { border-color: var(--accent); }
+
+.detail-section { margin-top: 18px; }
+/* What the task is linked with in Cronum Work (the kit's Linked row): under its title. */
+.detail-scroll > .kit-linked { margin: 10px 0 4px; }
+/* "Do it with Croc" (croc.js; Cronum Work only): a quiet row at the end of the details. The
+   kit's button is pulled back by its own padding and border (14px + 1px), so the icon starts
+   where the text of the sections above does. */
+.croc-row__link { margin-inline-start: -15px; }
+.croc-row__icon { width: 18px; height: 18px; flex: none; }
+.detail-section textarea,
+.detail-section select,
+.detail-section input { width: 100%; }
+.detail-section textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+
+/* Notes: view with links / text box, with the same look so that
+   going from one to the other does not jump. */
+.notes-field { position: relative; }
+/* It looks like the kit's field it turns into (notes-edit is a kit-input), so going from one to
+   the other doesn't jump. */
+.notes-view {
+  width: 100%;
+  min-height: 92px;
+  padding: 8px 12px;
+  border: 1px solid var(--kit-border);
+  border-radius: var(--look-r-md);
+  background: var(--kit-panel);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+  cursor: text;
+  transition: border-color .15s;
+}
+.notes-view:hover { border-color: var(--accent); }
+.notes-view:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.notes-view.empty { color: var(--kit-faint); }
+.notes-view a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+.notes-view a:hover { text-decoration-thickness: 2px; }
+/* A block's label is the kit's (kit-label, a field's 13/500), as Projects' detail. */
+.detail-section > .kit-label { margin: 0 0 6px; }
+.detail-section > .kit-hint { margin-top: 6px; }
+/* The kit's "Files" block (files.js) titled as the detail's other blocks (kit-label). */
+.kit-files > .kit-files__title { margin: 0 0 6px; color: var(--kit-text); }
+.quick-dates { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+
+/* Repeat (views.js repeatSection): the menu, then "every [2] [weeks]", the weekdays, and whether it
+   counts from the due date or from completing it. The number is narrow and the unit takes the rest. */
+.repeat-every { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.detail-section .repeat-every input { width: 72px; flex: none; }
+.detail-section .repeat-every select { width: auto; flex: 1; min-width: 0; }
+.repeat-days { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.repeat-label { display: block; margin: 10px 0 4px; font-size: var(--look-footnote); color: var(--kit-muted); }
+
+
+/* The date field. Empty, the iPhone draws it as a blank box, and a blank
+   one also shrinks: hence the minimum height. Until it has a date, a hint on top
+   says what it is for and lets the taps through to the field. */
+.date-field { position: relative; display: block; }
+.date-field input::-webkit-date-and-time-value { text-align: start; }
+.date-field.no-date input:not(:focus) { color: transparent; }
+/* Half picked (the day without the time, which a computer's picker allows): what
+   was picked stays in view, and the hint does not cover it (views.js, dateField). */
+.date-field.no-date.partial input:not(:focus) { color: inherit; }
+.date-field > .date-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 13px;
+  font-size: var(--look-body);
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--kit-faint);
+  pointer-events: none;
+}
+.date-field:not(.no-date) > .date-hint, .date-field:focus-within > .date-hint, .date-field.partial > .date-hint { display: none; }
+
+/* ------------------------------- dialogs ------------------------------- */
+
+/* Tasks' dialogs are the kit's (modals.js over suite/ui.js), look included: the header, body and
+   footer with no lines, the box, the backdrop, the sheet from the bottom on a phone and its place
+   over the keyboard all come from kit.css, as in every module (web-kit.md, rule 13); and so do
+   their fields and switches (field(), switchRow()). Nothing in a body can widen the box. */
+.kit-dialog__body { min-width: 0; overflow-wrap: anywhere; }
+
+
+/* `flex-wrap`: when what a row carries does not fit (a phone at 320 px), the
+   controls drop to a line of their own instead of pushing the dialog sideways. */
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--kit-border);
+}
+:root[data-look="clean"] .share-row { padding-block: var(--look-row-y); }
+.share-row .grow { flex: 1; min-width: 0; }
+.share-row .grow strong { display: block; font-size: var(--look-headline); }
+.share-row .grow small { color: var(--kit-muted); font-size: var(--look-footnote); }
+
+
+/* Reminders that would not reach you here: under the list's switch and in
+   a task's "Remind me". `off` is the switch being off; `hidden`, nothing to say. */
+.remind-warning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: var(--look-r-sm);
+  background: var(--kit-warn-soft);
+  font-size: var(--look-footnote);
+}
+.remind-warning[hidden], .remind-warning.off { display: none; }
+.remind-warning p { margin: 0; flex: 1 1 14em; min-width: 0; }
+/* ----------------------------- animations ------------------------------ */
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(4px) scale(.995); } to { opacity: 1; transform: none; } }
+@keyframes check-pop { 0% { transform: scale(1); } 45% { transform: scale(1.28); } 100% { transform: scale(1); } }
+/* With reduced motion, none of them plays: the kit's rule, for every module (kit.css). */
+
+/* ------------------------------- mobile -------------------------------- */
+
+@container tasks (max-width: 860px) {
+  /* Comfortable touch targets: the minimum recommended on mobile. Tasks' icon
+     buttons are the kit's small ones (34 px in a row); under a finger they grow,
+     not in a narrow window under a mouse. */
+  @media (pointer: coarse) {
+    .kit-icon-btn--small { width: 42px; height: 42px; font-size: var(--look-title3); }
+  }
+
+  /* The add bar sticks to the bottom edge and its own background covers the
+     home indicator's zone: no dead air or strips of another colour.
+
+     The gap below is `max`, not a sum. Adding, in the browser 12px were left
+     (there is no safe area because Safari's bar takes it) and in the installed app
+     12+34 = 46, almost four times more: hence the emptiness that was only
+     seen with the app on the home screen. With `max` it is 34, what the
+     system reserves for the indicator and not one more. */
+  .add-task {
+    margin: 0;
+    border-radius: var(--look-r-md) var(--look-r-md) 0 0;
+    border-bottom: none;
+    padding: 12px 14px max(12px, var(--safe-b));
+    box-shadow: 0 -6px 18px rgba(40, 24, 16, .07);
+  }
+  :root[data-look="clean"] .add-task { padding-block-start: var(--look-bar-y); }
+  /* In a window of Cronum Work the screen's foot is Work's tabs, not this bar: it floats over the
+     list as on a wide screen, with the list's margins at its sides and room above and below. */
+  .kit-app[data-embedded] .add-task {
+    margin: 8px var(--look-gutter) 12px;
+    border-radius: var(--look-r-md);
+    border-bottom: 1px solid var(--kit-border);
+    padding: 12px 14px;
+    box-shadow: var(--kit-shadow);
+  }
+  :root[data-look="clean"] .kit-app[data-embedded] .add-task { padding-block: var(--look-bar-y); }
+  .header-title .h-icon, .header-title .kit-icon-btn { font-size: 21px; }
+  :root[data-look="clean"] .header-title :is(.h-icon, .kit-icon-btn) { font-size: var(--look-title1); }
+  .task-area { padding: 12px var(--look-gutter) 8px; }
+  .suggestions { inset-inline-start: var(--look-gutter); inset-inline-end: var(--look-gutter); }
+  .ask-category { margin: 0 var(--look-gutter) 8px; }
+}
+
+/* A phone's add bar (or a narrow window's) left the field a few letters, none in German with the
+   Clean look in Cronum Work: +, clock, pin and «Hinzufügen» took the rest.
+   There the decorative + goes, Add is its + (its word still its name, for whoever
+   doesn't see it), the bar is a little tighter, and while something is typed the clock steps aside:
+   the suggestions come as one types. */
+@container tasks (max-width: 480px) {
+  .add-task { gap: 6px; padding-inline: 10px; }
+  .kit-app[data-embedded] .add-task { padding-inline: 10px; }
+  .add-task .kit-add-bar__plus { display: none; }
+  .add-task-input { padding-inline: 6px; }
+  .add-submit { flex: none; min-width: 34px; height: 34px; padding: 0; display: inline-grid; place-items: center; }
+  .add-submit > .kit-icon { display: block; width: 20px; height: 20px; }
+  .add-submit__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .add-task:has(.add-task-input:not(:placeholder-shown)) #suggest-btn { display: none; }
+  @media (pointer: coarse) {
+    .add-submit { width: 42px; height: 42px; }
+  }
+}
+
+/* Tasks' own dialogs are outside the frame (#modal-root), over the whole
+   screen: they follow the screen's width, as the kit's do. */
+@media (max-width: 860px) {
+  :where(#modal-root) .kit-icon-btn--small { width: 42px; height: 42px; font-size: var(--look-title3); }
+}
+
+/* ------------------- iOS: when the canvas comes out cropped -------------------
+   With the status bar opaque, iOS only draws as far as the safe area reaches
+   —measured on an iPhone with an island: 812 of a screen of 874, anchored
+   at the top— and fills what is left with the document's background. It was checked
+   by stretching the app to 874 with `lvh`: the content was placed there, but the
+   pixels below 812 were never painted and the add button came out
+   cut in half.
+
+   The app now asks for the translucent status bar, which does hand over the whole
+   screen, and then none of this ends up applying. But iOS freezes that
+   option when the app is added to the home screen, so whoever installed it
+   before keeps the short canvas until they reinstall it. For those:
+
+   · The dead strip already leaves the home indicator free (62 > 34), so
+     reserving room for it inside the app would be counting it twice and raising
+     the add bar for no reason.
+   · And it is given the bar's colour, so that it reads as its continuation
+     to the edge: the document's background propagates to the whole canvas even if
+     the element is smaller.
+
+   main.js checks it at run time (is there screen left over, and is what is left
+   exactly the clock's gap?) instead of taking it for granted: on Android it is drawn
+   to the edge and there the gap below is really needed. */
+/* The keyboard is up (the kit's keyboard.js fits the frame to the part of the
+   screen left in view): the home indicator is under it, so nothing keeps room
+   for it (--kit-safe-bottom, and with it --safe-b, are 0) and the add bar sits
+   on the keyboard with a gap of its own. */
+:root[data-kit-keyboard] .add-task { padding-bottom: 12px; }
+/* With the keyboard up a small phone has little screen left: two rows and a
+   half of categories (the rest scroll), so that the add bar stays in view. */
+:root[data-kit-keyboard] .ask-cat-chips { max-height: 80px; }
+
+:root[data-canvas="cropped"] { --safe-b: 0px; }
+:root[data-canvas="cropped"] body { background: var(--kit-panel); }
+
+
+
+/* Cronum Work's Clean look (suite-core kit.css): a large title, plain section labels and
+   room for the bigger text (the accent is the one colour). Its corners, buttons, group headings
+   and the sidebar's groups are the kit's. */
+:root[data-look="clean"] .header-title { font-weight: 700; letter-spacing: -.022em; }
+:root[data-look="clean"] .header-title > span:not(.h-icon) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+:root[data-look="clean"] .kit-chip.group-chip { border-color: var(--kit-border); background: var(--kit-panel); color: var(--kit-muted); }
+:root[data-look="clean"] .detail-title { min-height: 46px; }
+:root[data-look="clean"] .sub-row .kit-round-check { margin-top: 5px; }
+/* Its rows are an iPhone's list: no cards, the circle in line with the title and a hairline under the text. */
+:root[data-look="clean"] .task-list { gap: 0; }
+:root[data-look="clean"] .task-list > .task-row.leaving { margin-block-start: 0; }
+:root[data-look="clean"] .task-row { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+:root[data-look="clean"] .task-inner { padding-inline: 0; background: var(--kit-bg); }
+:root[data-look="clean"] .task-row[aria-current="true"], :root[data-look="clean"] .task-row[aria-current="true"] .task-inner {
+  background: linear-gradient(var(--kit-accent-soft), var(--kit-accent-soft)), var(--kit-bg);
+}
+:root[data-look="clean"] .task-row::after {
+  content: ''; position: absolute; z-index: 2; inset-block-end: 0; inset-inline: calc(21px + var(--look-row-gap)) 0;
+  border-bottom: 1px solid var(--kit-border); pointer-events: none;
+}
+/* A list's categories as an iPhone's sections: a heading in the category's colour over its rows, no box around them. */
+:root[data-look="clean"] .section-group { border: 0; border-radius: 0; background: none; padding: 0; overflow: visible; }
+:root[data-look="clean"] .section-head { background: none; border-bottom: 0; padding: 0 0 4px; gap: 8px; }
+:root[data-look="clean"] .section-count { background: none; color: var(--kit-faint); font-weight: 500; padding: 0; opacity: 1; }
+:root[data-look="clean"] .section-group .task-list { padding: 0; }
+/* The sidebar's lists as an iPhone's: a dot in the list's colour in place of its emoji. */
+:root[data-look="clean"] .nav-item .kit-nav__emoji {
+  width: 16px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0;
+}
+:root[data-look="clean"] .nav-item .kit-nav__emoji::before {
+  content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--list-color, var(--kit-muted));
+}
+/* A shared one's mark, smaller and tucked into the dot's corner: the size the emoji's took covered it. */
+:root[data-look="clean"] .nav-item .kit-nav__shared { width: 13px; height: 13px; inset-inline-end: -6px; inset-block-end: -1px; }
+:root[data-look="clean"] .nav-item .kit-nav__shared .kit-icon { width: 9px; height: 9px; }
+:root[data-look="clean"] .nav-item .kit-nav__shared.nav-public { inset-block: -3px auto; }

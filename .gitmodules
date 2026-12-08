@@ -1,0 +1,3 @@
+[submodule "server/suite"]
+	path = server/suite
+	url = https://github.com/cronumstudio/suite-core.git

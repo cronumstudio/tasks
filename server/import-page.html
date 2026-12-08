@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-app="tasks">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasks</title>
+<!-- Bringing lists from Microsoft To Do (server/import-page.js): served at /api/import/microsoft,
+     so every address here climbs two folders to the app's own files. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20150F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="../../icons/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="../../suite/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../suite/tokens.css">
+<link rel="stylesheet" href="../../suite/kit.css">
+<!-- The column and ground of the suite's public pages, then what this page adds. -->
+<link rel="stylesheet" href="../../suite/public-page.css">
+<link rel="stylesheet" href="../../css/import.css">
+<script src="../../suite/theme.js"></script>
+</head>
+<body class="sp-body">
+<main class="sp im" id="page" aria-busy="true" aria-live="polite">
+  <p class="im-loading">…</p>
+</main>
+<script type="module" src="../../js/import/microsoft-page.js"></script>
+</body>
+</html>

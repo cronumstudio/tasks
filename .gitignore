@@ -1,0 +1,33 @@
+# Data and secrets: never in the repository.
+data/
+# A bare `.env` does not cover `.env.bak`, `.env.old` or any backup one makes
+# before touching it — and those carry the same secrets as the original.
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+
+node_modules/
+*.log
+.DS_Store
+
+# Claude Code's local settings. They carry paths of this machine and the
+# server's own address, so they have no place in a shared history. The whole
+# folder: ignoring only settings.local.json left out any other file the tool
+# writes there tomorrow.
+.claude/
+
+# Test leftovers and stray copies.
+tmp/
+
+# Historical copies of the database and documents that are no longer published.
+backups/
+
+# The common block of every Cronum repository: local tool settings and
+# credentials (Claude Code, Cloudflare), crash dumps and leftovers.
+CLAUDE.local.md
+.cloudflare/
+.dev.vars*
+*.stackdump

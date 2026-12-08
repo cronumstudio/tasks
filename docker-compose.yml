@@ -1,0 +1,169 @@
+# DEVELOPMENT ONLY: Tasks on its own, from your working copy.
+#
+#   docker compose -p tasks up -d --build
+#
+# To self-host, run Cronum Work instead (https://github.com/cronumstudio/work),
+# which includes this module. This file builds the image from this folder,
+# mounts `server/`, `public/` and `scripts/` from the disk and starts under the
+# file watcher, so the code can change without rebuilding anything. It needs
+# nothing from a registry. Every setting is optional: see .env.example.
+services:
+  tasks:
+    build: .
+    container_name: tasks
+    # Back on its own when Docker starts, even if it was stopped on the way
+    # down (with unless-stopped, a restart of the machine could leave it off).
+    restart: always
+    ports:
+      # It only listens on this machine. With a reverse proxy in front (which is
+      # what provides HTTPS), that keeps the proxy the one way in: without the
+      # `127.0.0.1`, the port is open on every interface and anyone on the local
+      # network gets in through http://<machine-ip>:3456, skipping the proxy:
+      # unencrypted and without the security headers.
+      #
+      # To reach it by IP and port from another device (no proxy), remove the
+      # `127.0.0.1:` and recreate the container.
+      - "127.0.0.1:3456:3456"
+    volumes:
+      # The SQLite database and the attachments live in ./data, next to the
+      # project, unless DATA_PATH in .env says otherwise.
+      - ${DATA_PATH:-./data}:/data
+
+      # --- Live code ------------------------------------------------------
+      # The container reads the code from these folders instead of the one
+      # the image carries inside, so there is no rebuilding for every change:
+      #   · public/ (web) → reload the page and that's it
+      #   · server/ (API) → restarts by itself in ~2 s (the watcher below)
+      # To go back to the "sealed image" mode, comment out these mounts.
+      - ${PROJECT_PATH:-.}/server:/app/server:ro
+      - ${PROJECT_PATH:-.}/public:/app/public:ro
+      # The scripts (copies of the data out and in with scripts/data.js, new
+      # VAPID keys with scripts/generate-vapid.js…), so they can be used with
+      # "docker exec" without rebuilding the image.
+      - ${PROJECT_PATH:-.}/scripts:/app/scripts:ro
+      # The version number the app shows comes from here. Without mounting it,
+      # the container reads the one in the image and announces for ever the
+      # version it was built with, however much the code is updated.
+      - ${PROJECT_PATH:-.}/package.json:/app/package.json:ro
+
+    # --- No "docker restart" after every server change ----------------------
+    # `scripts/watch-server.js` starts the server and restarts it when anything
+    # in `server/` changes. After changing this line the container has to be
+    # **recreated** (`docker compose -p tasks up -d`): the start command is
+    # fixed when it is created, `restart` is not enough.
+    command: ["node", "scripts/watch-server.js"]
+    #
+    # WHY NOT `node --watch`. It waits for the system to report each change
+    # (inotify), and changes made over a network share (SMB, from another
+    # machine) never reached it: once it went twenty days without restarting
+    # with `server/` changed underneath, and neither `touch` nor replacing the
+    # file woke it. The own watcher asks for the files' dates every two
+    # seconds, which works over any mount. Also, if the server crashes it
+    # starts it again; `--watch` left it stopped until the next change.
+    #
+    # It only watches what the process imports, that is `server/`. Touching
+    # `public/` restarts nothing, which is exactly what is wanted: the web
+    # reloads by itself.
+    #
+    # HOW TO KNOW IT WORKS. `docker inspect .State.StartedAt` is no use: that
+    # is when the *container* started, and here the container does not restart
+    # — the process inside does. Look at the process's uptime:
+    #
+    #   curl -s http://localhost:3456/health     # note "uptime"
+    #   touch server/index.js
+    #   curl -s http://localhost:3456/health     # if "uptime" is back to ~0, it works
+    #
+    # In the log (`docker logs tasks`) every restart leaves a line
+    # `[watcher] the server code has changed; restarting`.
+    #
+    # TO GO BACK, change the line to `["node", "server/index.js"]` and recreate
+    # again: the server starts the same, only without the watcher.
+    #
+    # WHAT IT DOES NOT FIX: touching the `.env` (Docker fixes the variables when
+    # the container is created) or the Dockerfile (it needs a rebuild).
+    #
+    # THE COST: every change restarts the process, and the live sync
+    # connections drop with it. Clients reconnect by themselves. A change that
+    # touches many files —a `git checkout`— is waited out and restarts once.
+    # Migrations run on every start and that is safe: they are idempotent, and
+    # there is a test that checks that starting twice does not migrate again.
+    environment:
+      TZ: ${TZ:-UTC}
+      DEFAULT_LANGUAGE: ${DEFAULT_LANGUAGE:-}
+      PORT: 3456
+      BASE_URL: ${BASE_URL:-http://localhost:3456}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      # Without a password, the server generates one and writes it to the log.
+      # The `:?` it used to have aborted the start, which is too much when
+      # developing.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_DISPLAY_NAME: ${ADMIN_DISPLAY_NAME:-}
+      # No fallback value: if missing, the server makes one and keeps it.
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      # Who may create an account: admin (the default), invite or open.
+      SIGNUP: ${SIGNUP:-}
+      # "true" only with a reverse proxy in front.
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      # Secure cookies: automatic if BASE_URL starts with https://
+      SECURE_COOKIES: ${SECURE_COOKIES:-}
+      # Owner of the data files (optional; see .env)
+      PUID: ${PUID:-}
+      PGID: ${PGID:-}
+      # Where /.well-known/security.txt sends security reports.
+      SECURITY_CONTACT: ${SECURITY_CONTACT:-}
+      # The biggest data copy an import takes over HTTP, in MB.
+      IMPORT_MAX_MB: ${IMPORT_MAX_MB:-}
+      # Push notifications (VAPID keys). Without them, the app makes its own.
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+
+      # Outgoing mail. Without MAIL_PROVIDER, messages go to the log.
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-}
+      MAIL_SECURE: ${MAIL_SECURE:-}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_STRANGERS_PER_DAY: ${MAIL_STRANGERS_PER_DAY:-}
+
+      # Accounts with WorkOS (optional; see docs/workos.md) or an OpenID
+      # Connect provider. Without AUTH_PROVIDER, local accounts as always.
+      AUTH_PROVIDER: ${AUTH_PROVIDER:-}
+      WORKOS_API_KEY: ${WORKOS_API_KEY:-}
+      WORKOS_CLIENT_ID: ${WORKOS_CLIENT_ID:-}
+      WORKOS_AUTHKIT_DOMAIN: ${WORKOS_AUTHKIT_DOMAIN:-}
+      WORKOS_MCP_AUDIENCE: ${WORKOS_MCP_AUDIENCE:-}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_NAME: ${OIDC_NAME:-}
+      OIDC_SCOPES: ${OIDC_SCOPES:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+
+      # Connect Claude by pasting the URL (the app's own OAuth). "off" leaves only tokens.
+      MCP_OAUTH: ${MCP_OAUTH:-}
+      # "true" lets OAuth client metadata come from local addresses (development only).
+      CIMD_ALLOW_PRIVATE_HOSTS: ${CIMD_ALLOW_PRIVATE_HOSTS:-}
+
+      # Plans (optional; see docs/plans.md). Without PLANS, free and unlimited.
+      PLANS: ${PLANS:-}
+      DEFAULT_PLAN: ${DEFAULT_PLAN:-}
+      # Billing (empty: nothing is charged). See docs/plans.md.
+      BILLING_PROVIDER: ${BILLING_PROVIDER:-}
+      EARLY_ACCESS_UNTIL: ${EARLY_ACCESS_UNTIL:-}
+
+      # Importing from Microsoft To Do (optional; see docs/installation.md).
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3456/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

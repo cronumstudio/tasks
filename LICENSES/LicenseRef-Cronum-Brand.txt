@@ -1,0 +1,48 @@
+Cronum Studio brand files licence
+
+Copyright (C) 2026 Martin Andersen (Cronum Studio).
+
+This licence covers the files that a repository's NOTICE.md and REUSE.toml list as Cronum Studio
+brand files: the logos and app icons of Cronum Studio and its products, and images that show
+them. These files are not licensed under the GNU Affero General Public License, nor under any
+other licence of the repository that holds them.
+
+Words used below:
+
+- "Cronum Studio" is Martin Andersen, who trades as Cronum Studio, and whoever takes his place
+  as the owner of these files.
+- "Your organization" is you, your household, or the company, public body, school or association
+  you act for, with its staff and members. Installing and running a copy for a client, for that
+  client's own organization, counts as the client's use.
+- An "unmodified copy" is a copy of the software these files come with, as Cronum Studio
+  published it. Setting the configuration options the software offers, and installing Cronum
+  Studio's updates, doesn't make it modified.
+
+Without asking and free of charge, you may:
+
+1. use the files, and show them to the people who use the software, as part of an unmodified
+   copy that you run for yourself or your organization;
+2. copy and distribute the files unchanged, for free or for a fee, as part of an unmodified copy,
+   including a build, package or container image made from it without changes;
+3. keep and use the files in a modified copy that only you or your organization use, as long as
+   you don't make that copy available to others, over a network or otherwise;
+4. keep the files unchanged in a fork or branch on a code-hosting service that is kept only to
+   study the code or to work on changes, for example to propose them to Cronum Studio in a pull
+   request, as long as you don't offer it to others as a product or a service;
+5. show the files unchanged to refer to Cronum Studio or its products, as Cronum Studio's
+   trademark policy allows.
+
+Anything else needs Cronum Studio's written permission. In particular, and except as point 4
+allows, you may not change the files, or use them in a modified version that you make available
+to others, in a service you offer to people outside your organization, in another product or
+service, or as the brand of your own project or business. This licence doesn't limit what
+GitHub's terms of service let its users do with public repositories on GitHub, such as viewing
+and forking them.
+
+This licence covers copyright and any other right in the files' appearance, such as design
+rights. It gives no rights in Cronum Studio's names or trademarks beyond what its trademark
+policy allows: https://github.com/cronumstudio/.github/blob/main/TRADEMARKS.md
+
+If you break this licence, the permission it gives you ends. Cronum Studio may give other
+permissions to anyone. The files are provided "as is", without warranty of any kind, to the
+extent the law allows. This licence is governed by the laws of Spain.

@@ -1,0 +1,10 @@
+# Line endings are always Unix style.
+#
+# This folder is not just the repository: it is the one the container mounts
+# and runs. If git converted the files to the Windows format, the start-up would
+# fail with a "bad interpreter" that is impossible to understand, because the
+# Linux interpreter would find a carriage return at the end of the first line.
+* text=auto eol=lf
+
+*.png binary
+*.db binary

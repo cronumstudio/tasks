@@ -1,0 +1,26 @@
+# Runs the tests and the secret scan on every pull request and every push to
+# main, so a failure shows up before anything is deployed. All of them are the
+# suite's shared workflows in cronumstudio/.github.
+#
+# A branch is tested through its pull request only: with `push` on every branch
+# too, each commit ran twice and each failure came by mail twice. A branch
+# without a pull request can still be run by hand from the Actions tab.
+# No image is built here: self-hosted installs run Cronum Work's, built from
+# the work repository with this module in it.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: cronumstudio/.github/.github/workflows/test.yml@main
+    secrets: inherit   # CI_RUNNERS_TOKEN: GitHub's machines while the own runners are busy
+  secrets:
+    uses: cronumstudio/.github/.github/workflows/secret-scan.yml@main

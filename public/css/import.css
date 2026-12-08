@@ -1,0 +1,90 @@
+/* The pages that bring lists from other apps: Microsoft To Do (server/import-page.html, js/import/microsoft-page.js)
+   and the export files of Google Tasks, Todoist, Trello, TickTick, Any.do and spreadsheets (import.html, js/import/file-page.js),
+   and a list pasted as text (import.html?from=paste, js/import/paste-page.js),
+   over the kit's tokens and base and the suite's public-page frame (its ground and its column). One
+   column on any width: nothing scrolls sideways between 320 and 430 px, a long list name wraps. */
+
+.im { --sp-color: var(--cr-product-tasks, var(--kit-accent)); }
+.im *, .im *::before, .im *::after { box-sizing: border-box; }
+
+.im-head { margin: 8px 0 18px; }
+.im-kicker {
+  margin: 0 0 4px;
+  font-size: var(--kit-eyebrow-size, 12px);
+  font-weight: var(--kit-eyebrow-weight, 650);
+  letter-spacing: var(--kit-eyebrow-spacing, 0.06em);
+  text-transform: uppercase;
+  color: var(--kit-muted);
+}
+.im-title { margin: 0; font-family: var(--kit-font-display, var(--cr-font-display)); font-size: clamp(26px, 6vw, 34px); line-height: 1.15; overflow-wrap: anywhere; }
+
+.im-card {
+  background: var(--kit-panel);
+  border: 1px solid var(--kit-border);
+  border-radius: var(--kit-radius-large, 16px);
+  padding: 18px 18px 16px;
+  box-shadow: var(--kit-shadow);
+}
+.im-card > * + * { margin-top: 12px; }
+.im-lead { margin: 0; font-size: 16px; line-height: 1.45; }
+.im-big { margin: 0; font-size: 18px; font-weight: 650; line-height: 1.35; }
+.im-sub { margin: 18px 0 6px; font-size: 14px; font-weight: 650; color: var(--kit-muted); }
+.im-working { margin: 0; color: var(--kit-muted); }
+.im-count { margin: 4px 0 0; font-size: 13px; color: var(--kit-muted); font-variant-numeric: tabular-nums; }
+.im-warn { margin: 0; color: var(--kit-danger); }
+.im-code { margin: 0; font-family: var(--kit-font-mono, var(--cr-font-mono)); font-size: 12px; color: var(--kit-faint); }
+.im-loading { color: var(--kit-muted); text-align: center; padding: 40px 0; }
+
+.im-list { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.4; }
+.im-list--no { color: var(--kit-muted); }
+
+.im-progress { display: block; width: 100%; height: 8px; accent-color: var(--sp-color); }
+
+/* The lists found, each with its box. */
+.im-choices { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 50vh; overflow-y: auto; }
+.im-choice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--kit-border); border-radius: var(--kit-radius, 12px); }
+.im-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--sp-color); }
+.im-choice label { display: flex; justify-content: space-between; gap: 10px; min-width: 0; cursor: pointer; }
+.im-choice__name { min-width: 0; overflow-wrap: anywhere; }
+.im-choice__n { flex: none; color: var(--kit-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.im-summary > * + * { margin-top: 4px; }
+
+/* The offer to bring the attachments with the wider permission: set apart, quieter than the import. */
+.im-offer {
+  border: 1px solid var(--kit-border);
+  border-left: 3px solid var(--sp-color);
+  border-radius: var(--kit-radius, 12px);
+  padding: 12px 14px;
+}
+.im-offer p { margin: 0; }
+.im-offer .im-actions { margin-top: 10px; }
+.im-offer .kit-hint { margin: 8px 0 0; }
+.im-lost summary { cursor: pointer; color: var(--kit-muted); }
+.im-lost ul { margin-top: 8px; }
+
+.im-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.im-actions .kit-btn { text-decoration: none; }
+
+/* The file import page (import.html, js/import/file-page.js): the file box is its label, drawn as
+   the button; the box itself stays in reach of the keyboard and of screen readers. */
+.im-file { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.im-file:focus-visible + label { outline: 2px solid var(--sp-color); outline-offset: 2px; }
+.im-actions label.kit-btn { cursor: pointer; }
+.im-steps { overflow-wrap: anywhere; }
+
+/* A spreadsheet's columns (js/import/mapping.js): one under another, each with a few of its values
+   and what it holds. */
+.im-columns { display: grid; gap: 10px; }
+.im-column { padding: 10px 12px; border: 1px solid var(--kit-border); border-radius: var(--kit-radius, 12px); min-width: 0; }
+.im-column > label { font-weight: 650; overflow-wrap: anywhere; }
+.im-samples { margin: 0; font-size: 13px; color: var(--kit-muted); overflow-wrap: anywhere; }
+.im-column select, .im-order select { width: 100%; min-width: 0; }
+.im-sample .im-list { overflow-wrap: anywhere; }
+
+/* A list pasted as text (js/import/paste-page.js): the box it is pasted in, a new list's name and
+   kind under the list chosen, and the items read, a ticked one crossed out as it will arrive. */
+.im-paste { min-height: 180px; font: inherit; line-height: 1.45; }
+.im-paste-new { display: grid; gap: 12px; }
+.im-paste-new[hidden] { display: none; }
+.im-choice__name--done { text-decoration: line-through; color: var(--kit-muted); }

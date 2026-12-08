@@ -1,0 +1,147 @@
+{
+  "id": "6543a1b2c3d4e5f60718293a",
+  "name": "Reforma del piso",
+  "desc": "",
+  "closed": false,
+  "url": "https://trello.com/b/AbCdEfGh/reforma-del-piso",
+  "shortLink": "AbCdEfGh",
+  "dateLastActivity": "2026-11-24T18:22:10.512Z",
+  "labelNames": { "green": "Listo", "red": "Urgente" },
+  "labels": [
+    { "id": "6543a1b2c3d4e5f60718293b", "idBoard": "6543a1b2c3d4e5f60718293a", "name": "Urgente", "color": "red" },
+    { "id": "6543a1b2c3d4e5f60718293c", "idBoard": "6543a1b2c3d4e5f60718293a", "name": "", "color": "blue" }
+  ],
+  "lists": [
+    { "id": "6543a1b2c3d4e5f607182a01", "name": "Por hacer", "closed": false, "pos": 16384, "idBoard": "6543a1b2c3d4e5f60718293a" },
+    { "id": "6543a1b2c3d4e5f607182a03", "name": "Hecho", "closed": false, "pos": 49152, "idBoard": "6543a1b2c3d4e5f60718293a" },
+    { "id": "6543a1b2c3d4e5f607182a02", "name": "🔨 En marcha", "closed": false, "pos": 32768, "idBoard": "6543a1b2c3d4e5f60718293a" },
+    { "id": "6543a1b2c3d4e5f607182a04", "name": "Ideas viejas", "closed": true, "pos": 65536, "idBoard": "6543a1b2c3d4e5f60718293a" }
+  ],
+  "customFields": [
+    { "id": "6543a1b2c3d4e5f607182c01", "idModel": "6543a1b2c3d4e5f60718293a", "name": "Presupuesto", "type": "number", "options": [] },
+    { "id": "6543a1b2c3d4e5f607182c02", "idModel": "6543a1b2c3d4e5f60718293a", "name": "Gremio", "type": "list", "options": [
+      { "id": "6543a1b2c3d4e5f607182c03", "idCustomField": "6543a1b2c3d4e5f607182c02", "value": { "text": "Fontanería" }, "pos": 16384 }
+    ] }
+  ],
+  "cards": [
+    {
+      "id": "6543a1b2c3d4e5f607182b01",
+      "name": "Cambiar los grifos del baño",
+      "desc": "Los dos del lavabo. **Monomando**.",
+      "closed": false,
+      "idList": "6543a1b2c3d4e5f607182a01",
+      "pos": 32768,
+      "due": "2030-12-04T16:00:00.000Z",
+      "start": "2030-12-01T08:00:00.000Z",
+      "dueComplete": false,
+      "dueReminder": 1440,
+      "idLabels": ["6543a1b2c3d4e5f60718293b", "6543a1b2c3d4e5f60718293c"],
+      "labels": [
+        { "id": "6543a1b2c3d4e5f60718293b", "name": "Urgente", "color": "red" },
+        { "id": "6543a1b2c3d4e5f60718293c", "name": "", "color": "blue" }
+      ],
+      "idMembers": ["5f1a2b3c4d5e6f7081920a1b"],
+      "idChecklists": ["6543a1b2c3d4e5f607182d01", "6543a1b2c3d4e5f607182d02"],
+      "dateLastActivity": "2026-11-20T10:00:00.000Z",
+      "attachments": [
+        { "id": "6543a1b2c3d4e5f607182e01", "name": "presupuesto.pdf", "url": "https://trello.com/1/cards/6543a1b2c3d4e5f607182b01/attachments/6543a1b2c3d4e5f607182e01/download/presupuesto.pdf", "bytes": 81234, "mimeType": "application/pdf", "isUpload": true, "date": "2026-11-02T10:00:00.000Z" },
+        { "id": "6543a1b2c3d4e5f607182e02", "name": "https://www.example.com/grifo-monomando", "url": "https://www.example.com/grifo-monomando", "bytes": null, "mimeType": "", "isUpload": false, "date": "2026-11-02T10:05:00.000Z" }
+      ],
+      "customFieldItems": [
+        { "id": "6543a1b2c3d4e5f607182f01", "idCustomField": "6543a1b2c3d4e5f607182c01", "idModel": "6543a1b2c3d4e5f607182b01", "value": { "number": "240" } },
+        { "id": "6543a1b2c3d4e5f607182f02", "idCustomField": "6543a1b2c3d4e5f607182c02", "idModel": "6543a1b2c3d4e5f607182b01", "idValue": "6543a1b2c3d4e5f607182c03" }
+      ],
+      "badges": { "comments": 1, "attachments": 2, "checkItems": 3, "checkItemsChecked": 1 }
+    },
+    {
+      "id": "6543a1b2c3d4e5f607182b02",
+      "name": "Pedir presupuesto de pintura",
+      "desc": "",
+      "closed": false,
+      "idList": "6543a1b2c3d4e5f607182a01",
+      "pos": 16384,
+      "due": "2030-12-10T09:00:00.000Z",
+      "start": null,
+      "dueComplete": false,
+      "dueReminder": null,
+      "idLabels": [],
+      "labels": [],
+      "idMembers": [],
+      "attachments": [],
+      "customFieldItems": []
+    },
+    {
+      "id": "6543a1b2c3d4e5f607182b03",
+      "name": "Quitar el gotelé",
+      "desc": "",
+      "closed": false,
+      "idList": "6543a1b2c3d4e5f607182a02",
+      "pos": 16384,
+      "due": "2026-11-20T09:00:00.000Z",
+      "dueComplete": true,
+      "dueReminder": 60,
+      "idLabels": [],
+      "labels": [],
+      "idMembers": [],
+      "attachments": [],
+      "dateLastActivity": "2026-11-21T19:30:00.000Z"
+    },
+    {
+      "id": "6543a1b2c3d4e5f607182b04",
+      "name": "Elegir azulejos",
+      "desc": "",
+      "closed": true,
+      "idList": "6543a1b2c3d4e5f607182a03",
+      "pos": 16384,
+      "due": null,
+      "dueComplete": false,
+      "idLabels": [],
+      "labels": [],
+      "idMembers": [],
+      "attachments": [],
+      "dateLastActivity": "2026-10-30T12:00:00.000Z"
+    },
+    {
+      "id": "6543a1b2c3d4e5f607182b05",
+      "name": "Jacuzzi",
+      "desc": "",
+      "closed": false,
+      "idList": "6543a1b2c3d4e5f607182a04",
+      "pos": 16384,
+      "idLabels": [],
+      "labels": [],
+      "idMembers": [],
+      "attachments": []
+    }
+  ],
+  "checklists": [
+    { "id": "6543a1b2c3d4e5f607182d02", "name": "Después", "idCard": "6543a1b2c3d4e5f607182b01", "pos": 32768, "checkItems": [
+      { "id": "6543a1b2c3d4e5f607183001", "name": "Sellar con silicona", "state": "incomplete", "pos": 16384 }
+    ] },
+    { "id": "6543a1b2c3d4e5f607182d01", "name": "Antes", "idCard": "6543a1b2c3d4e5f607182b01", "pos": 16384, "checkItems": [
+      { "id": "6543a1b2c3d4e5f607183003", "name": "Cerrar la llave de paso", "state": "incomplete", "pos": 32768 },
+      { "id": "6543a1b2c3d4e5f607183002", "name": "Comprar los grifos", "state": "complete", "pos": 16384 }
+    ] }
+  ],
+  "members": [
+    { "id": "5f1a2b3c4d5e6f7081920a1b", "username": "liagarcia", "fullName": "Lía García", "initials": "LG" }
+  ],
+  "actions": [
+    {
+      "id": "6543a1b2c3d4e5f607183101",
+      "idMemberCreator": "5f1a2b3c4d5e6f7081920a1b",
+      "type": "commentCard",
+      "date": "2026-11-03T09:15:00.000Z",
+      "data": { "text": "El fontanero puede el jueves", "card": { "id": "6543a1b2c3d4e5f607182b01", "name": "Cambiar los grifos del baño" }, "board": { "id": "6543a1b2c3d4e5f60718293a" } },
+      "memberCreator": { "id": "5f1a2b3c4d5e6f7081920a1b", "username": "liagarcia", "fullName": "Lía García" }
+    },
+    {
+      "id": "6543a1b2c3d4e5f607183102",
+      "idMemberCreator": "5f1a2b3c4d5e6f7081920a1b",
+      "type": "createCard",
+      "date": "2026-11-01T09:00:00.000Z",
+      "data": { "card": { "id": "6543a1b2c3d4e5f607182b01" } },
+      "memberCreator": { "id": "5f1a2b3c4d5e6f7081920a1b", "username": "liagarcia", "fullName": "Lía García" }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "tasks",
+  "version": "1.195.1",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": { "name": "Martin Andersen (Cronum Studio)", "url": "https://cronumstudio.com" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cronumstudio/tasks.git"
+  },
+  "description": "Self-hosted task app with shared lists and a remote MCP server",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node scripts/watch-server.js",
+    "test": "node --test \"test/*.test.js\" && node scripts/smoke-test.js",
+    "i18n": "node server/suite/tools/i18n.mjs app . --skip catalog.js --skip metrics.js"
+  },
+  "dependencies": {}
+}
