@@ -10,4 +10,4 @@
  * When bumping it, package.json has to be touched too — a test checks that the
  * two match, so it cannot be forgotten silently.
  */
-export const APP_VERSION = '1.195.1';
+export const APP_VERSION = '1.195.2';

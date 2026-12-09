@@ -634,16 +634,30 @@ const attribute = (attrs, name) => {
   const m = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i').exec(attrs || '');
   return m ? decodeEntities(m[1] ?? m[2] ?? m[3]).trim() : null;
 };
-/** A link's address when it may be one (web or mail), with what would end a Markdown link escaped. */
+/**
+ * An address as the notes show it: with its spaces and brackets escaped, so that the notes'
+ * linkify takes all of it, and none of it, as the link ("text (https://…)").
+ */
+const escapeHref = (href) => href.replace(/\s/g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
+
+/** A link's address when it may be one (web or mail), escaped as escapeHref does. */
 const hrefOf = (attrs) => {
   const href = attribute(attrs, 'href');
   if (!href || !/^(?:https?:\/\/|mailto:)/i.test(href)) return null;
-  return href.replace(/\s/g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
+  return escapeHref(href);
 };
 
+/** A link as plain text: its words, then its address in brackets; the address alone when they are the same. */
+function linkText(text, href) {
+  const address = href.replace(/^mailto:/i, '');
+  if (!text || text === href || text === address || `${text}/` === href) return text || address;
+  return `${text} (${address})`;
+}
+
 /**
- * An HTML body (Outlook's, mostly) as the plain Markdown the notes keep: paragraphs and line
- * breaks, [links](https://…), lists (- and 1.), **bold** and *italic*. The rest is only its text.
+ * An HTML body (Outlook's, mostly) as the text the notes keep. They make a bare address a link
+ * but read no Markdown links, so: paragraphs and line breaks, links as "text (https://…)", lists
+ * (- and 1.), and **bold** and *italic* as their marks. The rest is only its text.
  */
 export function htmlToMarkdown(html) {
   const source = String(html ?? '').replace(HIDDEN, ' ');
@@ -702,8 +716,7 @@ export function htmlToMarkdown(html) {
     const text = inner.trim();
     const lead = /^\s*/.exec(inner)[0];
     const trail = text ? /\s*$/.exec(inner)[0] : '';
-    const same = text === href || `mailto:${text}` === href;
-    out = `${out.slice(0, at)}${text ? lead : ''}${!text || same ? (text || href) : `[${text}](${href})`}${trail}`;
+    out = `${out.slice(0, at)}${text ? lead : ''}${linkText(text, href)}${trail}`;
     fresh = false;
   };
 
@@ -786,12 +799,32 @@ export function nameAndIcon(displayName, words) {
   return { name: cut(rest || name, LIMITS.name), icon: emoji };
 }
 
-/** The body of a task as notes: text as it is, HTML as Markdown. */
+/**
+ * A text body as the notes keep it. Graph gives a formatted note as Outlook's own text, which
+ * writes a link as "words<https://…>" and a list item as "  *   item" or "  1.  item": those
+ * become "words (https://…)", "- item" and "1. item". The rest stays as it was typed.
+ */
+export function plainBody(text) {
+  return String(text ?? '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/(\S?)<((?:https?:\/\/|mailto:)[^<>\s]+)>/gi, (match, before, href, at, all) => {
+      const address = href.replace(/^mailto:/i, '');
+      // "https://a.com<https://a.com/>": the address was its own words.
+      const word = /\S*$/.exec(all.slice(0, at + before.length))[0];
+      if (word && (word === href || word === address || `${word}/` === href)) return before;
+      return `${before}${before ? ' ' : ''}(${escapeHref(address)})`;
+    })
+    .replace(/^([ \t ]+)\*[ \t ]+/gm, (match, lead) => `${' '.repeat(Math.max(0, lead.length - 2))}- `)
+    .replace(/^([ \t ]+)(\d+)\.[ \t ]{2,}/gm, (match, lead, n) => `${' '.repeat(Math.max(0, lead.length - 2))}${n}. `)
+    .trim();
+}
+
+/** The body of a task as notes: text as plainBody leaves it, HTML through htmlToMarkdown. */
 function bodyOf(body) {
   const content = String(body?.content ?? '');
   const text = String(body?.contentType ?? '').toLowerCase() === 'html'
     ? htmlToMarkdown(content)
-    : content.replace(/\r\n?/g, '\n').trim();
+    : plainBody(content);
   return text || null;
 }
 
@@ -826,13 +859,11 @@ function uploadable(file) {
   return UPLOADABLE.has(type) && !(Number(file?.size) >= LIMITS.attachment);
 }
 
-/** A linked item's line: "[Its name](https://…)", or the address alone. */
+/** A linked item's line: "Its name (https://…)", or the address alone. */
 function linkOf(resource) {
   const url = String(resource?.webUrl ?? '').trim();
   if (!/^https?:\/\//i.test(url)) return null;
-  const name = clean(resource.displayName || resource.applicationName);
-  const href = url.replace(/\s/g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
-  return name && name !== url ? `[${name}](${href})` : href;
+  return linkText(clean(resource.displayName || resource.applicationName), escapeHref(url));
 }
 
 /**

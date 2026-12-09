@@ -252,11 +252,13 @@ const lostLines = (report) => Object.entries(report.lost || {})
   .map(([k, n]) => t(`import.file.lost.${k}`, { n }));
 
 /**
- * Where the new lists arrive, in words: the group made for them, or for each board or folder (its
- * name); nothing when none is made, as when an earlier import's group takes them or nothing is new.
+ * Where the new lists arrive, in words (or, once `done`, where they are): the group made for them, or
+ * for each board or folder (its name); nothing when none is made, as when an earlier import's group
+ * takes them or nothing is new.
  */
-function whereTo(names) {
+function whereTo(names, { done = false } = {}) {
   if (!names.length) return '';
+  if (done) return names.length > 1 ? t('import.file.whereDoneMany', { groups: names.join(', ') }) : t('import.file.whereDone', { group: names[0] });
   return names.length > 1 ? t('import.file.whereToMany', { groups: names.join(', ') }) : t('import.file.whereTo', { group: names[0] });
 }
 
@@ -353,7 +355,7 @@ async function run(title, bundles) {
     failure(title, code, { partly: sent > 0, code: code === 'import.error.other' ? err?.code : null });
     return;
   }
-  finished(title, done, whereTo([...groups]));
+  finished(title, done, whereTo([...groups], { done: true }));
 }
 
 /* --------------------------------- 5. done -------------------------------- */
