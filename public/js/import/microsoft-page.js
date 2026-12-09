@@ -313,7 +313,7 @@ function finished(done) {
     done.filesFailed ? el('p', { class: 'im-warn', text: t('import.filesFailed', { n: done.filesFailed }) }) : null,
     done.skipped ? hint(t('import.alreadyHere', { n: done.skipped })) : null,
     done.trashed ? hint(t('import.inTrash', { n: done.trashed })) : null,
-    done.group ? hint(t('import.microsoft.whereTo', { group: done.group })) : null,
+    done.group ? hint(t('import.microsoft.whereDone', { group: done.group })) : null,
     hint(t('import.again')),
     el('div', { class: 'im-actions' }, el('a', { class: 'kit-btn kit-btn--primary', href: at('/'), text: t('import.open') }))));
 }

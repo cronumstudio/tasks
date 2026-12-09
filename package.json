@@ -1,6 +1,6 @@
 {
   "name": "tasks",
-  "version": "1.195.1",
+  "version": "1.195.2",
   "private": true,
   "license": "AGPL-3.0-only",
   "author": { "name": "Martin Andersen (Cronum Studio)", "url": "https://cronumstudio.com" },

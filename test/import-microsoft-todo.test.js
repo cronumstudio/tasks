@@ -12,7 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
-  readTodo, readAttachment, toBundle, refOf, htmlToMarkdown, decodeEntities, LABELS, LIMITS, GRAPH, TodoError,
+  readTodo, readAttachment, toBundle, refOf, htmlToMarkdown, plainBody, decodeEntities, LABELS, LIMITS, GRAPH, TodoError,
 } from '../public/js/import/microsoft-todo.js';
 import { normalizeRepeat } from '../public/js/repeat.js';
 
@@ -191,7 +191,7 @@ test('a text body comes as it is, an HTML one as Markdown; created_at is created
     'Call **Ana** about the *flat* & the café',
     'before Friday',
     '',
-    "Her page: [Ana's page](https://example.com/ana?x=1&y=2)",
+    "Her page: Ana's page (https://example.com/ana?x=1&y=2)",
     '',
     '- keys',
     '- contract',
@@ -212,7 +212,9 @@ test('HTML as Markdown: paragraphs and line breaks, links, lists, bold and itali
     ['<p>  lots   of\n\t space  </p>', 'lots of space'],
     ['<a href="https://example.com">https://example.com</a>', 'https://example.com'],
     ['<a href="mailto:ana@example.com">ana@example.com</a>', 'ana@example.com'],
-    ['<a href="https://example.com/a b">a (b)</a>', '[a (b)](https://example.com/a%20b)'],
+    ['<a href="https://example.com/a b">a (b)</a>', 'a (b) (https://example.com/a%20b)'],
+    ['<a href="https://example.com/">https://example.com</a>', 'https://example.com'],
+    ['Write to <a href="mailto:ana@example.com">Ana</a>.', 'Write to Ana (ana@example.com).'],
     ['<a href="javascript:alert(1)">click</a>', 'click'],
     ['<a href="https://example.com"></a>', 'https://example.com'],
     ['<b>bold</b> <strong>strong</strong> <i>it</i> <em>em</em>', '**bold** **strong** *it* *em*'],
@@ -232,8 +234,32 @@ test('HTML as Markdown: paragraphs and line breaks, links, lists, bold and itali
     ['<pre>  kept\n    as is</pre>after', 'kept\n    as is\n\nafter'],
   ];
   for (const [html, markdown] of cases) assert.equal(htmlToMarkdown(html), markdown, html);
+  // The notes show a bare address as a link, so "words (address)" links all of the address and nothing else.
+  assert.doesNotMatch(htmlToMarkdown(OUTLOOK_HTML), /\]\(/);
   assert.equal(decodeEntities('&aacute;&Eacute;&ntilde;&Ntilde;&uuml;&ccedil;&agrave;&ocirc;&szlig;&iquest;&iexcl;&hellip;&mdash;'), 'áÉñÑüçàôß¿¡…—');
   assert.equal(decodeEntities('&#225;&#xE9;&#0;&#x110000;&nosuch;&constructor;'), 'áé��&nosuch;&constructor;');
+});
+
+test('a formatted note Graph gives as Outlook text: its links and list marks become plain text, the rest stays as typed', async () => {
+  const outlook = 'Hello bold and italic\r\n\r\n  *   one\r\n  *   two\r\n      *   nested\r\n\r\n  1.  first\r\n  2.  second\r\n\r\n'
+    + 'link<https://cronumstudio.com> & more, https://example.com<https://example.com/> and Ana<mailto:ana@example.com>';
+  assert.equal(plainBody(outlook), [
+    'Hello bold and italic',
+    '',
+    '- one',
+    '- two',
+    '    - nested',
+    '',
+    '1. first',
+    '2. second',
+    '',
+    'link (https://cronumstudio.com) & more, https://example.com and Ana (ana@example.com)',
+  ].join('\n'));
+  const typed = '**not bold** <b>as typed</b>\n* a list as typed\n1. one\nsee <https://example.com/a (b)>';
+  assert.equal(plainBody(typed), '**not bold** <b>as typed</b>\n* a list as typed\n1. one\nsee <https://example.com/a (b)>');
+  assert.equal(plainBody('see <https://example.com/a>'), 'see (https://example.com/a)');
+  const { tasks } = await convert([task('outlook', { body: { content: outlook, contentType: 'text' } })]);
+  assert.equal(tasks[0].notes, plainBody(outlook));
 });
 
 test('due dates: one Graph moved to UTC goes back to the person\'s zone (15 April in Madrid comes as 14 April 22:00 UTC); one in a zone is its day as written', async () => {
@@ -397,7 +423,7 @@ test('categories and linked items come as lines in the notes; categories and sta
   assert.deepEqual(tasks.map((t) => t.notes), [
     'Ring the bank\n\nCategories: Red category, Work',
     null,
-    'Link: [Re: the flat](https://outlook.live.com/mail/0/inbox/id/AAQk)\nLink: [Partner App Name](http://microsoft.com)',
+    'Link: Re: the flat (https://outlook.live.com/mail/0/inbox/id/AAQk)\nLink: Partner App Name (http://microsoft.com)',
   ]);
   assert.equal(report.lost.categories, 1);
   assert.equal(report.lost.startDates, 1);
